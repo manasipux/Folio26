@@ -32,6 +32,21 @@ body:has(.work) {
   min-height: 0;
 }
 
+/* Side-by-side cards share rows, so titles, tags, covers and links line up
+   however long each summary is */
+@media (min-width: 681px) {
+  .work .bento {
+    row-gap: var(--space-4);
+  }
+  .work .bento > .pcard {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-content: start;
+    padding-bottom: clamp(2rem, 1rem + 2.5vw, 3.5rem);
+  }
+}
+
 /* Card: no box, just a rule across the top */
 .work .pcard {
   gap: var(--space-4);
@@ -81,7 +96,7 @@ body:has(.work) {
 }
 
 .work .pcard__title {
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--c-ink);
 }
