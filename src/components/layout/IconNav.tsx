@@ -13,10 +13,17 @@ import "./IconNav.css";
 export default function IconNav() {
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
-  const onHomeAbout = pathname === "/" && hash === "#about";
+  // Which part of the page you're looking at, worked out from the scroll position,
+  // so the selected icon follows you as you scroll (e.g. Contact me over the footer).
+  const [spy, setSpy] = useState<"home" | "work" | "about" | "contact" | null>(null);
+  const atContact = spy === "contact";
+  const onHomeAbout =
+    !atContact && pathname === "/" && (spy ? spy === "about" : hash === "#about");
   // Work: the homepage section, and any case study under /work/
   const onWork =
-    (pathname === "/" && hash === "#work") || pathname.startsWith("/work/");
+    !atContact &&
+    (pathname.startsWith("/work/") ||
+      (pathname === "/" && (spy ? spy === "work" : hash === "#work")));
 
   // Over the black footer the drawer switches to its light version, so the two don't merge
   const navRef = useRef<HTMLElement>(null);
@@ -30,6 +37,25 @@ export default function IconNav() {
         const footer = document
           .getElementById("contact")
           ?.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // Section under the reading line, about 40% down the screen
+        const line = vh * 0.4;
+        const inView = (id: string, at = line) => {
+          const r = document.getElementById(id)?.getBoundingClientRect();
+          return !!r && r.height > 0 && r.top < at && r.bottom > line;
+        };
+        const footerIn = !!footer && footer.top < vh * 0.6;
+        setSpy(
+          footerIn
+            ? "contact"
+            : pathname === "/"
+              ? inView("work")
+                ? "work"
+                : inView("about", vh * 0.75) && document.querySelector(".home__about-wrap.is-open")
+                  ? "about"
+                  : "home"
+              : null,
+        );
         if (!nav || !footer) return setOnDark(false);
         // Dark once the footer reaches the middle of the drawer
         setOnDark(
@@ -45,7 +71,7 @@ export default function IconNav() {
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
     };
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return (
     <nav
@@ -69,7 +95,8 @@ export default function IconNav() {
               <li key={item.id}>
                 <a
                   href="#contact"
-                  className="icon-nav__item"
+                  className={`icon-nav__item${atContact ? " active" : ""}`}
+                  aria-current={atContact ? "location" : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate(
@@ -106,8 +133,8 @@ export default function IconNav() {
                 className={({ isActive }) => {
                   const active =
                     item.id === "home"
-                      ? isActive && !onHomeAbout && !onWork
-                      : isActive;
+                      ? isActive && !onHomeAbout && !onWork && !atContact
+                      : isActive && !atContact;
                   return `icon-nav__item${active ? " active" : ""}`;
                 }}
               >
