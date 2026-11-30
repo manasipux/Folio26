@@ -116,11 +116,12 @@
 .idcard__name {
   margin-top: var(--space-4);
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.015em;
 }
 .idcard__role {
+  white-space: pre-line;
   margin-top: var(--space-1);
   font-size: var(--fs-base);
   font-weight: 500;
@@ -147,7 +148,7 @@
 .home__heading {
   max-width: 20ch;
   font-size: var(--fs-display);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -181,7 +182,7 @@
 .home__section h2,
 .home__panel h2 {
   font-size: var(--fs-h2);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.015em;
 }
 
@@ -238,7 +239,7 @@
 }
 .home__about-headline {
   font-size: var(--fs-h2);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -388,6 +389,7 @@
   .idcard__hint {
     margin-top: var(--space-3);
     font-size: 0.8125rem;
+    white-space: nowrap;
   }
   .home__hero-text {
     gap: var(--space-4);
