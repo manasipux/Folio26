@@ -126,6 +126,18 @@ body:has(.work) {
 .work .pcard:hover .pcard__cover img {
   transform: none;
 }
+/* Every cover sits on the same warm mat, like prints mounted for a show,
+   so light and dark screenshots read as one set */
+.work .pcard__cover {
+  padding: clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+}
+.work .pcard__cover > img {
+  display: block;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(40 30 15 / 8%), 0 8px 20px -12px rgb(40 30 15 / 35%);
+}
 
 .work .pcard__cta {
   font-weight: 600;
