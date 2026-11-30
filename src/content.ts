@@ -40,10 +40,13 @@ export const site = {
 // ------------------------------------------------------------
 export const nav = [
   { id: 'home', label: 'Home', to: '/' },
+  // Same order as the page: About opens under the ID card, above the work section,
+  // so the selected icon always moves straight down as you scroll.
+  // About me opens on the homepage (the ID card)
+  { id: 'about', label: 'About me', to: '/#about' },
   // Work is a section of the homepage (only two projects), so this scrolls to it
   { id: 'work', label: 'Work', to: '/#work' },
-  // About me opens on the homepage (the ID card); Contact me scrolls to the footer on any page
-  { id: 'about', label: 'About me', to: '/#about' },
+  // Contact me scrolls to the footer on any page
   { id: 'contact', label: 'Contact me', to: '#contact' },
 ] as const;
 
