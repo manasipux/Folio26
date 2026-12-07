@@ -31,7 +31,7 @@ export default function Footer() {
           <li>
             <span className="footer__label">{resume.label}</span>
             <a className="footer__link" href={withBase(resume.href)} target="_blank" rel="noreferrer">
-              Download my résumé <span aria-hidden="true">↓</span>
+              View my résumé <span aria-hidden="true">↗</span>
               <span className="visually-hidden"> ({resume.note}, opens in a new tab)</span>
             </a>
           </li>

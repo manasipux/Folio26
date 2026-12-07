@@ -213,7 +213,7 @@ export default function Home() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Download my résumé <span aria-hidden="true">↓</span>
+                    View my résumé <span aria-hidden="true">↗</span>
                     <span className="visually-hidden">
                       {" "}
                       ({resume.note}, opens in a new tab)
