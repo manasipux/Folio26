@@ -237,8 +237,8 @@ export default function Home() {
                     >
                       <span className="timeline__dot" aria-hidden="true" />
                       <p className="timeline__when">{t.when}</p>
-                      <p className="timeline__role">{t.role}</p>
-                      <p className="timeline__org">{t.org}</p>
+                      <p className="timeline__role">{t.org}</p>
+                      <p className="timeline__org">{t.role}</p>
                       <p className="timeline__note">{t.note}</p>
                     </li>
                   ))}

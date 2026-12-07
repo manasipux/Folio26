@@ -863,12 +863,6 @@ export const about = {
   timelineLabel: 'Experience',
   timeline: [
     {
-      when: '2017 – 2021',
-      role: 'B.Des, Industrial Design',
-      org: 'Avantika University',
-      note: 'Where I first learned to think about how people interact with products.',
-    },
-    {
       when: '2019',
       role: 'Furniture Design Intern',
       org: 'Godrej & Boyce',
