@@ -227,6 +227,23 @@ export default function Home() {
                   </details>
                 </div>
               </div>
+              <div className="home__timeline">
+                <p className="home__label">{about.timelineLabel}</p>
+                <ol className="timeline">
+                  {about.timeline.map((t) => (
+                    <li
+                      key={t.when}
+                      className={`timeline__item${"current" in t && t.current ? " is-current" : ""}`}
+                    >
+                      <span className="timeline__dot" aria-hidden="true" />
+                      <p className="timeline__when">{t.when}</p>
+                      <p className="timeline__role">{t.role}</p>
+                      <p className="timeline__org">{t.org}</p>
+                      <p className="timeline__note">{t.note}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </section>
         </div>

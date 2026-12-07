@@ -859,6 +859,35 @@ export const about = {
     'My multidisciplinary foundation continues to inform my thinking, while my professional focus remains firmly rooted in UX design.',
   ],
   longToggleLabel: 'Read the longer story',
+  // Experience timeline in the About panel, oldest first (from the résumé)
+  timelineLabel: 'Experience',
+  timeline: [
+    {
+      when: '2017 – 2021',
+      role: 'B.Des, Industrial Design',
+      org: 'Avantika University',
+      note: 'Where I first learned to think about how people interact with products.',
+    },
+    {
+      when: '2019',
+      role: 'Furniture Design Intern',
+      org: 'Godrej & Boyce',
+      note: 'Coffee tables to go with Godrej Interio’s “Script” sofa sets.',
+    },
+    {
+      when: 'Jul – Nov 2021',
+      role: 'Associate Graphic Designer',
+      org: 'SALT',
+      note: 'Campaigns, infographics and content for a fintech brand.',
+    },
+    {
+      when: 'Dec 2021 – now',
+      role: 'User Experience Designer – AI',
+      org: 'IBM',
+      note: 'Lead designer on Agent Assist. Shipped channel and voice setup, the free-trial journey and skill building in watsonx Orchestrate.',
+      current: true,
+    },
+  ],
   // Long version — tucked behind the "Read the longer story" toggle
   long: [
     'I didn’t start my career in UX.',
