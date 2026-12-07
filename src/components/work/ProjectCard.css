@@ -89,6 +89,27 @@
   background: #2e7d4f;
 }
 
+/* On the cover: a pill in the corner, above the hover peek */
+.pcard__cover {
+  position: relative;
+}
+.pcard__result--pill {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-3);
+  left: var(--space-3);
+  max-width: calc(100% - var(--space-3) * 2);
+  margin: 0;
+  padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  border: 1px solid rgb(40 30 15 / 10%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 4px 14px -6px rgb(40 30 15 / 35%);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  backdrop-filter: blur(6px);
+}
+
 .pcard__summary {
   max-width: 52ch;
   font-size: var(--fs-base);
@@ -175,5 +196,16 @@
   .pcard:hover .pcard__cover img,
   .pcard:hover .pcard__arrow {
     transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .pcard__result--pill {
+    top: var(--space-2);
+    left: var(--space-2);
+    max-width: calc(100% - var(--space-2) * 2);
+    padding: 0.3rem 0.65rem 0.3rem 0.55rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
   }
 }

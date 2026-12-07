@@ -70,8 +70,8 @@ body:has(.work) {
   gap: 0;
   order: 1;
 }
-/* Reading order: label + title + summary, tags, cover, link */
-.work .pcard__cover { order: 2; }
+/* Reading order: cover (with its result pill), label + title + summary, tags, link */
+.work .pcard__cover { order: -1; }
 .work .pcard__cta { order: 3; }
 .work .tag {
   padding: 0;

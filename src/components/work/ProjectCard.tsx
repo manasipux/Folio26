@@ -28,13 +28,14 @@ export default function ProjectCard({ project, className = '' }: Props) {
             {project.title}
           </Link>
         </h2>
-        {project.result && <p className="pcard__result">{project.result}</p>}
+        {project.result && !showCover && <p className="pcard__result">{project.result}</p>}
         <p className="pcard__summary">{project.summary}</p>
       </div>
 
       {showCover && (
         <div className={`pcard__cover${project.peek ? ' pcard__cover--peek' : ''}`}>
           <LazyImage {...project.cover} width={800} height={500} />
+          {project.result && <p className="pcard__result pcard__result--pill">{project.result}</p>}
           {project.peek && (
             // On hover the cover gives way to a scroll through the case study itself
             <div className="pcard__peek" aria-hidden="true">
