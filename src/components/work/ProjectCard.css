@@ -110,7 +110,7 @@
   transition: transform 0.35s var(--ease-out);
 }
 .pcard__result--bar::before {
-  background: #5fd08f;
+  content: none;
 }
 .pcard:hover .pcard__result--bar,
 .pcard:focus-within .pcard__result--bar {
