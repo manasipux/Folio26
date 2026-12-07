@@ -195,6 +195,8 @@ export type Project = {
   eyebrow: string;
   /** One or two sentences for the Work card */
   summary: string;
+  /** The headline result, always visible on the Work card (no hover needed). */
+  result?: string;
   tags: string[];
   size: ProjectSize;
   cover: Img;
@@ -291,6 +293,7 @@ const allProjects: Project[] = [
     slug: 'ibm',
     eyebrow: 'IBM watsonx Orchestrate · Enterprise UX',
     title: 'Deploying AI agents: channel and voice configuration',
+    result: '500K+ voice requests · ~80% channel traffic growth',
     summary:
       'Turning dense technical requirements into setup flows that let builders put AI agents into Teams, Slack, WhatsApp and phone calls, without drowning in settings.',
     tags: ['Enterprise UX', 'AI platform', 'Complex forms'],
@@ -604,6 +607,7 @@ const allProjects: Project[] = [
     slug: 'agent-assist-translation',
     eyebrow: 'IBM watsonx Orchestrate · Agent Assist',
     title: 'Real-time translation for customer care agents',
+    result: 'Built for an airline handling ~4,000 customer interactions a week',
     summary:
       'Letting English-speaking agents serve customers in any language, mid-chat, without a transfer or a second tool.',
     tags: ['Enterprise UX', 'AI assist', 'Customer care'],

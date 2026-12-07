@@ -28,6 +28,7 @@ export default function ProjectCard({ project, className = '' }: Props) {
             {project.title}
           </Link>
         </h2>
+        {project.result && <p className="pcard__result">{project.result}</p>}
         <p className="pcard__summary">{project.summary}</p>
       </div>
 

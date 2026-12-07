@@ -71,6 +71,24 @@
   border-radius: var(--radius-lg);
 }
 
+.pcard__result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.pcard__result::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #2e7d4f;
+}
+
 .pcard__summary {
   max-width: 52ch;
   font-size: var(--fs-base);
