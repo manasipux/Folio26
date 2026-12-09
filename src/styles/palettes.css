@@ -47,6 +47,20 @@
   --c-on-dark: #ffffff;
 }
 
+/* Indigo: cool off-white page, everything set in one indigo (after a reference Manasi liked) */
+:root[data-palette="indigo"] {
+  --c-bg: #f7f7f7;
+  --c-surface: #ffffff;
+  --c-surface-2: #ebeaf2;
+  --c-surface-3: #e8e6f1;
+  --c-hairline: #dcd9ea;
+  --c-border: #c3bedb;
+  --c-ink: #3926ac;
+  --c-ink-muted: #5a5190;
+  --c-dark: #2a1d86;
+  --c-on-dark: #ffffff;
+}
+
 /* Dusk: soft dark mode, warm off-white type (no pure black or white) */
 :root[data-palette="dusk"] {
   color-scheme: dark;
