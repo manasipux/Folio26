@@ -7,7 +7,7 @@ const palettes = [
   { id: "sage", label: "Sage", swatch: ["#ecefe8", "#1f2b25"] },
   { id: "mist", label: "Mist", swatch: ["#edf0f3", "#1a2433"] },
   { id: "navy", label: "Linen & navy", swatch: ["#f5f3ee", "#17223b"] },
-  { id: "indigo", label: "Indigo", swatch: ["#f7f7f7", "#3926ac"] },
+  { id: "indigo", label: "Indigo", swatch: ["#f7f7f7", "#453e84"] },
   { id: "dusk", label: "Dusk", swatch: ["#1d1e20", "#e8e4dc"] },
 ];
 
