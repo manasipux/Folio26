@@ -7,7 +7,7 @@
 :root {
   /* Font — swap to Maison Neue later by changing this one line
      (and loading the font in index.html / via @font-face). */
-  --font-sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
 
   /* Type scale: 64 / 48 large, 24 small; fluid down on mobile */
   --fs-display: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);      /* 64px */

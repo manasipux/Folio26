@@ -146,12 +146,42 @@
 }
 
 .home__heading {
-  max-width: 20ch;
+  max-width: 24ch;
   font-size: var(--fs-display);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+.home__light {
+  font-weight: 250;
+}
+
+/* Preview builds only: compare the two headline versions */
+.home__hero-switch {
+  display: inline-flex;
+  gap: 2px;
+  margin-top: -0.5rem;
+  padding: 2px;
+  border: 1px dashed var(--c-ink-muted);
+  border-radius: 999px;
+  justify-self: start;
+  width: max-content;
+}
+.home__hero-switch button {
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-ink-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.home__hero-switch button[aria-pressed="true"] {
+  background: var(--c-ink);
+  color: var(--c-bg);
 }
 
 .home__heading-quiet {

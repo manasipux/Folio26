@@ -59,8 +59,17 @@ export const home = {
   // Editorial homepage. Its headline and intro reuse `heading` and `intro` below.
   editorial: {
     label: 'UX Designer · Enterprise AI',
-    // The headline's opening sentence is set in grey; the rest of home.heading in black.
-    headingQuiet: 'Enterprise software carries hundreds of requirements.',
+    // Which headline the homepage shows: 'heavy' or 'stack'
+    heroVariant: 'heavy' as 'heavy' | 'stack',
+    // "Heavy" starts in the boldest weight, sitting low, and eases to regular; "light" is set thin
+    heroHeavy: { text: 'Heavy requirements, made light.', heavyWord: 'Heavy', lightWord: 'light' },
+    // "requirements" starts with faint copies stacked behind it, which collapse into one.
+    // quiet is set in grey, claim in black.
+    heroStack: {
+      quiet: 'Hundreds of requirements.',
+      claim: 'One simple screen.',
+      stackWord: 'requirements',
+    },
     // Printed on the ID card. Clicking the card opens the About section under the headline.
     card: { role: 'UX Designer\nEnterprise AI', band: 'IBM' },
     cardHint: 'Click my ID card to get to know me',
@@ -84,8 +93,7 @@ export const home = {
 
   // Printed on the ID card. heading = the big line, intro = the small print
   // (the small print is hidden on narrow phones, where the card is small).
-  heading:
-    'Enterprise software carries hundreds of requirements. I design it so the people using it don’t feel the weight.',
+  heading: 'Heavy requirements, made light.',
   intro:
     'I design for complex enterprise environments where simplicity isn’t about reducing features, but about creating clarity within complexity.',
   hint: 'Pick something up off the desk',

@@ -1,0 +1,28 @@
+.stackword {
+  position: relative;
+  display: inline-block;
+}
+.stackword__word {
+  position: relative;
+}
+.stackword__ghost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  opacity: calc(0.32 - var(--i) * 0.08);
+  transform: translate(calc(var(--i) * 0.045em), calc(var(--i) * -0.085em));
+  transition:
+    transform 0.8s cubic-bezier(0.22, 0.7, 0.2, 1),
+    opacity 0.8s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.stackword.is-collapsed .stackword__ghost {
+  opacity: 0;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stackword__ghost {
+    display: none;
+  }
+}

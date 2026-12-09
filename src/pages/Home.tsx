@@ -3,6 +3,8 @@ import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { about, home, projects, resume, site } from "../content";
 import { withBase } from "../components/common/LazyImage";
 import ProjectCard from "../components/work/ProjectCard";
+import HeavyWord from "../components/home/HeavyWord";
+import StackedWord from "../components/home/StackedWord";
 import { badgeBeep } from "../components/home/badgeBeep";
 import { usePageTitle } from "../components/common/usePageTitle";
 import "./Work.css";
@@ -20,9 +22,9 @@ export default function Home() {
   usePageTitle();
   const ed = home.editorial;
   const featured = projects;
-  // Headline: the opening sentence (the setup) in grey, the rest (the claim) in black
-  const quiet = home.heading.startsWith(ed.headingQuiet) ? ed.headingQuiet : "";
-  const claim = home.heading.slice(quiet.length).trim();
+  // Headline: one of two versions, each with a small quirk on one word (see content.ts).
+  // Preview builds (VITE_HERO_SWITCH=1) get a switch to compare them.
+  const [variant, setVariant] = useState(ed.heroVariant);
 
   // About opens from the ID card, or arrives open via /#about
   const { hash, key } = useLocation();
@@ -100,9 +102,22 @@ export default function Home() {
             {site.name} · {ed.label}
           </p>
           <h1 className="home__heading">
-            {quiet && <span className="home__heading-quiet">{quiet} </span>}
-            {claim}
+            {variant === "stack" ? <HeroStack /> : <HeroHeavy />}
           </h1>
+          {import.meta.env.VITE_HERO_SWITCH === "1" && (
+            <div className="home__hero-switch" role="group" aria-label="Headline version">
+              {(["heavy", "stack"] as const).map((v, i) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={variant === v}
+                  onClick={() => setVariant(v)}
+                >
+                  Option {i + 1}
+                </button>
+              ))}
+            </div>
+          )}
           <p className="home__intro">
             <strong>{ed.introLead}</strong> {ed.introRest}
           </p>
@@ -224,5 +239,41 @@ export default function Home() {
         </div>
       </section>
     </div>
+  );
+}
+
+/** Splits text around the first occurrence of a word: [before, after] */
+function around(text: string, word: string): [string, string] {
+  const i = text.indexOf(word);
+  return i < 0 ? [text, ""] : [text.slice(0, i), text.slice(i + word.length)];
+}
+
+function HeroHeavy() {
+  const h = home.editorial.heroHeavy;
+  const [before, rest] = around(h.text, h.heavyWord);
+  const [middle, end] = around(rest, h.lightWord);
+  return (
+    <>
+      {before}
+      <HeavyWord text={h.heavyWord} />
+      {middle}
+      {rest.includes(h.lightWord) && <span className="home__light">{h.lightWord}</span>}
+      {end}
+    </>
+  );
+}
+
+function HeroStack() {
+  const h = home.editorial.heroStack;
+  const [before, after] = around(h.quiet, h.stackWord);
+  return (
+    <>
+      <span className="home__heading-quiet">
+        {before}
+        {h.quiet.includes(h.stackWord) && <StackedWord text={h.stackWord} />}
+        {after}{" "}
+      </span>
+      {h.claim}
+    </>
   );
 }

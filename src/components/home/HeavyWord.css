@@ -1,0 +1,23 @@
+.heavyword {
+  display: inline-block;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  transform: translateY(0.07em);
+  transition:
+    font-weight 0.9s cubic-bezier(0.22, 0.7, 0.2, 1),
+    letter-spacing 0.9s cubic-bezier(0.22, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.heavyword.is-light {
+  font-weight: inherit;
+  letter-spacing: inherit;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heavyword {
+    font-weight: inherit;
+    letter-spacing: inherit;
+    transform: none;
+    transition: none;
+  }
+}
