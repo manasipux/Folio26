@@ -59,10 +59,8 @@ export const home = {
   // Editorial homepage. Its headline and intro reuse `heading` and `intro` below.
   editorial: {
     label: 'UX Designer · Enterprise AI',
-    // This word in the headline starts frosted; rubbing it wipes the glass away
-    clearWord: 'clarity',
-    // These words start with their letters jumbled; they untangle on hover, or once the word above is cleared
-    tangledWords: 'complex systems',
+    // The headline's opening sentence is set in grey; the rest of home.heading in black.
+    headingQuiet: 'Enterprise software carries hundreds of requirements.',
     // Printed on the ID card. Clicking the card opens the About section under the headline.
     card: { role: 'UX Designer\nEnterprise AI', band: 'IBM' },
     cardHint: 'Click my ID card to get to know me',
@@ -72,7 +70,7 @@ export const home = {
     // Intro under the headline: the first part is set in black, the rest in grey.
     introLead: 'I’ve spent five years in B2B enterprise UX,',
     introRest:
-      'designing for environments where simplicity isn’t about reducing features, but about creating clarity within complexity.',
+      'where simplicity isn’t about cutting features. It’s about meeting every requirement without making people work harder for it.',
     workHeading: 'Work',
     allWork: 'All work',
     aboutHeading: 'About',
@@ -86,7 +84,8 @@ export const home = {
 
   // Printed on the ID card. heading = the big line, intro = the small print
   // (the small print is hidden on narrow phones, where the card is small).
-  heading: 'I’m a UX designer who enjoys bringing clarity to complex systems.',
+  heading:
+    'Enterprise software carries hundreds of requirements. I design it so the people using it don’t feel the weight.',
   intro:
     'I design for complex enterprise environments where simplicity isn’t about reducing features, but about creating clarity within complexity.',
   hint: 'Pick something up off the desk',

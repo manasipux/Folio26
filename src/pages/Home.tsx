@@ -3,8 +3,6 @@ import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { about, home, projects, resume, site } from "../content";
 import { withBase } from "../components/common/LazyImage";
 import ProjectCard from "../components/work/ProjectCard";
-import ClearWord from "../components/home/ClearWord";
-import TangledWords from "../components/home/TangledWords";
 import { badgeBeep } from "../components/home/badgeBeep";
 import { usePageTitle } from "../components/common/usePageTitle";
 import "./Work.css";
@@ -22,18 +20,9 @@ export default function Home() {
   usePageTitle();
   const ed = home.editorial;
   const featured = projects;
-  // Headline play: one word behind frosted glass, two words with jumbled letters.
-  // Clearing the glass also untangles the letters.
-  const [untangled, setUntangled] = useState(false);
-  const [before, after] = home.heading.split(ed.clearWord);
-  const [middle, end] = after === undefined ? [] : after.split(ed.tangledWords);
-  const untangle = () => setUntangled(true);
-  // Don't leave the jumble for a skimming reader to mistake for a typo:
-  // the letters slide into order on their own shortly after the page loads.
-  useEffect(() => {
-    const t = window.setTimeout(untangle, 1800);
-    return () => window.clearTimeout(t);
-  }, []);
+  // Headline: the opening sentence (the setup) in grey, the rest (the claim) in black
+  const quiet = home.heading.startsWith(ed.headingQuiet) ? ed.headingQuiet : "";
+  const claim = home.heading.slice(quiet.length).trim();
 
   // About opens from the ID card, or arrives open via /#about
   const { hash, key } = useLocation();
@@ -111,27 +100,8 @@ export default function Home() {
             {site.name} · {ed.label}
           </p>
           <h1 className="home__heading">
-            {after === undefined ? (
-              home.heading
-            ) : (
-              <>
-                {before}
-                <ClearWord onClear={untangle}>{ed.clearWord}</ClearWord>
-                {end === undefined ? (
-                  after
-                ) : (
-                  <>
-                    {middle}
-                    <TangledWords
-                      text={ed.tangledWords}
-                      untangled={untangled}
-                      onUntangle={untangle}
-                    />
-                    {end}
-                  </>
-                )}
-              </>
-            )}
+            {quiet && <span className="home__heading-quiet">{quiet} </span>}
+            {claim}
           </h1>
           <p className="home__intro">
             <strong>{ed.introLead}</strong> {ed.introRest}

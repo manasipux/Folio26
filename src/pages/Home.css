@@ -154,6 +154,12 @@
   text-wrap: balance;
 }
 
+.home__heading-quiet {
+  display: block;
+  color: var(--c-ink-muted);
+  text-wrap: balance;
+}
+
 .home__intro {
   max-width: 54ch;
   font-size: var(--fs-lg);
