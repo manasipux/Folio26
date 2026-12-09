@@ -4,15 +4,11 @@
    Scoped to .work, so Home / About / Contact keep their style.
    ============================================================ */
 body:has(.work) {
-  background: #f3eee6;
+  background: var(--c-bg);
 }
 
 .work {
-  --c-ink: #111111;
-  --c-ink-muted: #5e584f;
-  --c-rule: #111111;
-  --c-hairline: #ddd5c8;
-  --c-focus: #111111;
+  --c-rule: var(--c-ink);
 }
 
 .work .bento {
@@ -121,7 +117,7 @@ body:has(.work) {
   border: 1px solid var(--c-hairline);
   border-radius: 2px;
   box-shadow: none;
-  background: #ebe5da;
+  background: var(--c-surface-2);
 }
 .work .pcard:hover .pcard__cover img {
   transform: none;

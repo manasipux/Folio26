@@ -133,7 +133,7 @@
 .idcard__band {
   margin: var(--space-4) -1.25rem 0;
   padding: 0.6rem 1.25rem;
-  background: var(--c-ink);
+  background: var(--c-dark);
   color: var(--c-ink-inverse);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -533,6 +533,6 @@
 }
 .home__about-resume:hover,
 .home__about-resume:focus-visible {
-  background: var(--c-ink);
+  background: var(--c-dark);
   color: var(--c-ink-inverse);
 }

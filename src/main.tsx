@@ -5,6 +5,7 @@ import App from './App';
 import '@fontsource-variable/hanken-grotesk';
 import './styles/global.css';
 import './styles/editorial.css';
+import './styles/palettes.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

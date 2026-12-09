@@ -26,18 +26,22 @@
   --c-surface-2: #ebe5da;      /* nav squares, placeholders */
   --c-ink: #111111;            /* main text  (16.9:1 on white) */
   --c-ink-muted: #5e584f;      /* secondary  (7.6:1 on white, 6.1:1 on lavender) */
-  --c-ink-inverse: #ffffff;
-  --c-dark: #111111;           /* active nav, label chips */
+  --c-dark: #111111;           /* dark surfaces: nav tab, footer, ID band, callouts */
+  --c-on-dark: #ffffff;        /* text and icons on --c-dark */
+  --c-ink-inverse: var(--c-on-dark);
+  --c-surface-3: #ece6dc;      /* active tab in case-study tabs */
+  --c-hairline: #ddd5c8;       /* thin dividers */
+  --c-border: #c9c0b1;         /* decorative borders */
 
   /* Palette — accents */
-  --c-lavender: #faf7f2;       /* project cards */
-  --c-lavender-2: #ddd5c8;     /* hover */
-  --c-purple: #c9c0b1;         /* borders (decorative) */
-  --c-purple-deep: #111111;    /* text/icons on lavender (6.4:1) */
-  --c-pink: #ebe5da;           /* pill tags */
-  --c-pink-ink: #111111;       /* text on pink (8.3:1) */
+  --c-lavender: var(--c-surface);       /* project cards */
+  --c-lavender-2: var(--c-hairline);     /* hover */
+  --c-purple: var(--c-border);         /* borders (decorative) */
+  --c-purple-deep: var(--c-ink);    /* text/icons on lavender (6.4:1) */
+  --c-pink: var(--c-surface-2);           /* pill tags */
+  --c-pink-ink: var(--c-ink);       /* text on pink (8.3:1) */
 
-  --c-focus: #111111;
+  --c-focus: var(--c-ink);
 
   /* Shape + depth */
   --radius-sm: 2px;

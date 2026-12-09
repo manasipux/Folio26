@@ -22,7 +22,7 @@
 :root .about__print {
   padding: 0;
   border: 1px solid var(--c-lavender-2);
-  background: #faf7f2;
+  background: var(--c-surface);
   box-shadow: none;
   transform: none;
   margin-top: 0;
@@ -50,11 +50,11 @@
   height: clamp(28rem, 70vh, 40rem);
   border: 1px solid var(--c-lavender-2);
   border-radius: 2px;
-  background: #faf7f2;
+  background: var(--c-surface);
 }
 :root .feed__header {
   border-bottom: 1px solid var(--c-lavender-2);
-  background: #faf7f2;
+  background: var(--c-surface);
 }
 :root .feed__avatar {
   border: 1px solid var(--c-lavender-2);

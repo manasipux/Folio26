@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import IconNav from './IconNav';
 import Footer from './Footer';
+import PaletteSwitch from './PaletteSwitch';
 import './Layout.css';
 
 export default function Layout({ bare = false }: { bare?: boolean }) {
@@ -49,6 +50,7 @@ export default function Layout({ bare = false }: { bare?: boolean }) {
         <Outlet />
       </motion.main>
       {!bare && <Footer />}
+      {import.meta.env.VITE_HERO_SWITCH === '1' && <PaletteSwitch />}
     </>
   );
 }

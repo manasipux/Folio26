@@ -50,7 +50,7 @@
   cursor: pointer;
 }
 .playlist__close:hover {
-  background: var(--c-ink);
+  background: var(--c-dark);
   color: var(--c-ink-inverse);
 }
 
