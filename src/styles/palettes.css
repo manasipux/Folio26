@@ -61,6 +61,27 @@
   --c-on-dark: #ffffff;
 }
 
+/* Cobalt: cool grey page, charcoal text, headlines and the nav in electric blue */
+:root[data-palette="cobalt"] {
+  --c-bg: #eceff2;
+  --c-surface: #f7f8fa;
+  --c-surface-2: #e1e5ea;
+  --c-surface-3: #e5e8ed;
+  --c-hairline: #d3d8df;
+  --c-border: #bcc3cc;
+  --c-ink: #2a2f36;
+  --c-ink-muted: #555b64;
+  --c-dark: #1f232a;
+  --c-on-dark: #ffffff;
+  --c-accent: #1424e8;
+}
+:root[data-palette="cobalt"] :is(h1, h2, .cs__stats dd):not(.footer *, .cs__callout *) {
+  color: var(--c-accent);
+}
+:root[data-palette="cobalt"] .icon-nav:not(.icon-nav--on-dark) {
+  --tab: var(--c-accent);
+}
+
 /* Dusk: soft dark mode, warm off-white type (no pure black or white) */
 :root[data-palette="dusk"] {
   color-scheme: dark;
