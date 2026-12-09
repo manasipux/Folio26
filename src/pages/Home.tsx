@@ -250,15 +250,21 @@ function around(text: string, word: string): [string, string] {
 
 function HeroHeavy() {
   const h = home.editorial.heroHeavy;
-  const [before, rest] = around(h.text, h.heavyWord);
-  const [middle, end] = around(rest, h.lightWord);
+  // The two words can come in either order
+  const parts = h.text.split(new RegExp(`(${h.heavyWord}|${h.lightWord})`));
   return (
     <>
-      {before}
-      <HeavyWord text={h.heavyWord} />
-      {middle}
-      {rest.includes(h.lightWord) && <span className="home__light">{h.lightWord}</span>}
-      {end}
+      {parts.map((part, i) =>
+        part === h.heavyWord ? (
+          <HeavyWord key={i} text={part} />
+        ) : part === h.lightWord ? (
+          <span key={i} className="home__light">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
     </>
   );
 }
