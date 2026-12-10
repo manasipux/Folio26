@@ -101,8 +101,8 @@
   margin: 0;
   padding: 0.85rem 1.1rem;
   /* Solid, so it looks the same whatever screenshot is behind it */
-  background: #54524e;
-  color: #f6f2ea;
+  background: var(--c-dark);
+  color: var(--c-on-dark);
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.35;
