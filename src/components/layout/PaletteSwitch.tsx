@@ -3,13 +3,12 @@ import "./PaletteSwitch.css";
 
 /** Preview builds only (VITE_HERO_SWITCH=1): try the site in each colour palette. */
 const palettes = [
-  { id: "oat", label: "Oat", swatch: ["#f3eee6", "#111111"] },
-  { id: "sage", label: "Sage", swatch: ["#ecefe8", "#1f2b25"] },
-  { id: "mist", label: "Mist", swatch: ["#edf0f3", "#1a2433"] },
-  { id: "navy", label: "Linen & navy", swatch: ["#f5f3ee", "#17223b"] },
-  { id: "indigo", label: "Indigo", swatch: ["#f7f7f7", "#453e84"] },
+  { id: "oat", label: "Oat (current)", swatch: ["#f3eee6", "#111111"] },
   { id: "cobalt", label: "Cobalt", swatch: ["#eceff2", "#3747ae"] },
-  { id: "dusk", label: "Dusk", swatch: ["#1d1e20", "#e8e4dc"] },
+  { id: "royal", label: "Royal & cream", swatch: ["#f8f3f0", "#014baa"] },
+  { id: "ocean", label: "Ocean & ivory", swatch: ["#fffef9", "#0b5497"] },
+  { id: "deepsea", label: "Deep sea", swatch: ["#ede6e6", "#156874"] },
+  { id: "milksea", label: "Sea & milk", swatch: ["#f8f7ff", "#27187f"] },
 ];
 
 export default function PaletteSwitch() {

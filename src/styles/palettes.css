@@ -5,62 +5,6 @@
    All pairs meet WCAG AA (body text 13:1+, secondary text 5.2:1+).
    ============================================================ */
 
-/* Sage: soft grey-green, deep green-black type */
-:root[data-palette="sage"] {
-  --c-bg: #ecefe8;
-  --c-surface: #f6f7f3;
-  --c-surface-2: #e0e5dc;
-  --c-surface-3: #e4e8df;
-  --c-hairline: #d2d9cc;
-  --c-border: #b9c2b2;
-  --c-ink: #1d2420;
-  --c-ink-muted: #525d56;
-  --c-dark: #1f2b25;
-  --c-on-dark: #ffffff;
-}
-
-/* Mist: cool blue-grey, slate type */
-:root[data-palette="mist"] {
-  --c-bg: #edf0f3;
-  --c-surface: #f8f9fb;
-  --c-surface-2: #e1e6ec;
-  --c-surface-3: #e5e9ee;
-  --c-hairline: #d3dae2;
-  --c-border: #b9c3ce;
-  --c-ink: #19212d;
-  --c-ink-muted: #515c6b;
-  --c-dark: #1a2433;
-  --c-on-dark: #ffffff;
-}
-
-/* Linen & navy: warm white page, navy type and dark surfaces */
-:root[data-palette="navy"] {
-  --c-bg: #f5f3ee;
-  --c-surface: #fcfbf8;
-  --c-surface-2: #eae7e0;
-  --c-surface-3: #eeebe5;
-  --c-hairline: #dcd8cf;
-  --c-border: #c5bfb3;
-  --c-ink: #17223b;
-  --c-ink-muted: #565d6d;
-  --c-dark: #17223b;
-  --c-on-dark: #ffffff;
-}
-
-/* Indigo: cool off-white page, everything set in one greyed indigo */
-:root[data-palette="indigo"] {
-  --c-bg: #f7f7f7;
-  --c-surface: #ffffff;
-  --c-surface-2: #ebebf0;
-  --c-surface-3: #e8e8ed;
-  --c-hairline: #dad9e2;
-  --c-border: #c4c3d0;
-  --c-ink: #453e84;
-  --c-ink-muted: #5f5c7a;
-  --c-dark: #2d2951;
-  --c-on-dark: #ffffff;
-}
-
 /* Cobalt: cool grey page, charcoal text, headlines and the nav in a muted cobalt blue */
 :root[data-palette="cobalt"] {
   --c-bg: #eceff2;
@@ -75,31 +19,72 @@
   --c-on-dark: #ffffff;
   --c-accent: #3747ae;
 }
-:root[data-palette="cobalt"] :is(h1, h2, .cs__stats dd):not(.footer *, .cs__callout *) {
-  color: var(--c-accent);
-}
 :root[data-palette="cobalt"] .icon-nav:not(.icon-nav--on-dark) {
   --tab: var(--c-accent);
 }
 
-/* Dusk: soft dark mode, warm off-white type (no pure black or white) */
-:root[data-palette="dusk"] {
-  color-scheme: dark;
-  --c-bg: #1d1e20;
-  --c-surface: #25272a;
-  --c-surface-2: #2d2f33;
-  --c-surface-3: #2a2c2f;
-  --c-hairline: #393b40;
-  --c-border: #4b4e54;
-  --c-ink: #e8e4dc;
-  --c-ink-muted: #a6a198;
-  --c-dark: #111214;
-  --c-on-dark: #e8e4dc;
+/* Royal blue & light cream: two-tone — #014baa for headings and every dark surface (footer, nav, ID band, callouts), on #f8f3f0 */
+:root[data-palette="royal"] {
+  --c-bg: #f8f3f0;
+  --c-surface: #fcfaf9;
+  --c-surface-2: #e7e7eb;
+  --c-surface-3: #eaeaec;
+  --c-hairline: #d5dbe6;
+  --c-border: #b8c7de;
+  --c-ink: #1b293c;
+  --c-ink-muted: #515f70;
+  --c-dark: #014baa;
+  --c-on-dark: #f8f3f0;
+  --c-accent: #014baa;
 }
-/* Dusk: lift the nav tab off the dark page, and make it a light tab over the darker footer */
-:root[data-palette="dusk"] .icon-nav {
-  --tab: var(--c-surface-2);
+
+/* Ocean & ivory: two-tone — #0b5497 for headings and every dark surface (footer, nav, ID band, callouts), on #fffef9 */
+:root[data-palette="ocean"] {
+  --c-bg: #fffef9;
+  --c-surface: #ffffff;
+  --c-surface-2: #eef2f2;
+  --c-surface-3: #f2f5f4;
+  --c-hairline: #dde6eb;
+  --c-border: #c0d2e0;
+  --c-ink: #1b2c3c;
+  --c-ink-muted: #516270;
+  --c-dark: #0b5497;
+  --c-on-dark: #fffef9;
+  --c-accent: #0b5497;
 }
-:root[data-palette="dusk"] .icon-nav.icon-nav--on-dark {
-  --tab: var(--c-ink);
+
+/* Deep sea & steam: two-tone — #156874 for headings and every dark surface (footer, nav, ID band, callouts), on #ede6e6 */
+:root[data-palette="deepsea"] {
+  --c-bg: #ede6e6;
+  --c-surface: #f8f5f5;
+  --c-surface-2: #deddde;
+  --c-surface-3: #e1dfe0;
+  --c-hairline: #cfd4d6;
+  --c-border: #b5c5c8;
+  --c-ink: #1b383c;
+  --c-ink-muted: #46605f;
+  --c-dark: #156874;
+  --c-on-dark: #ede6e6;
+  --c-accent: #156874;
+}
+
+/* Sea & milk: two-tone — #27187f for headings and every dark surface (footer, nav, ID band, callouts), on #f8f7ff */
+:root[data-palette="milksea"] {
+  --c-bg: #f8f7ff;
+  --c-surface: #fcfcff;
+  --c-surface-2: #e9e7f6;
+  --c-surface-3: #edebf8;
+  --c-hairline: #dbd8ed;
+  --c-border: #c2bdde;
+  --c-ink: #201b3c;
+  --c-ink-muted: #565170;
+  --c-dark: #27187f;
+  --c-on-dark: #f8f7ff;
+  --c-accent: #27187f;
+}
+
+/* Palettes with an accent set headlines, section headings and outcome figures in it */
+:root:is([data-palette="cobalt"], [data-palette="royal"], [data-palette="ocean"], [data-palette="deepsea"], [data-palette="milksea"])
+  :is(h1, h2, .cs__stats dd):not(.footer *, .cs__callout *) {
+  color: var(--c-accent);
 }
