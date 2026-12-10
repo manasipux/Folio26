@@ -94,7 +94,7 @@
   box-shadow: 0 1px 2px rgb(40 30 15 / 8%), 0 24px 44px -18px rgb(40 30 15 / 42%);
 }
 .idcard__card[aria-expanded='true'] {
-  border-color: var(--c-ink);
+  border-color: var(--c-accent);
 }
 .idcard__card:focus-visible {
   outline: 2px solid var(--c-focus);
