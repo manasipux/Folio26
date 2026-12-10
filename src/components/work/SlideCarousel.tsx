@@ -26,6 +26,10 @@ export default function SlideCarousel({ slides }: { slides: Slide[] }) {
     setNear(x < 0.2 ? "prev" : x > 0.8 ? "next" : null);
   };
   const id = useId();
+  // While the carousel scrolls itself to a slide, the scroll position passes over the slides in
+  // between. Ignore those, or each one would briefly become active and restart its recording.
+  const targetRef = useRef<number | null>(null);
+  const targetTimer = useRef(0);
 
   // Keep the active step in sync with the scroll position.
   useEffect(() => {
@@ -35,9 +39,16 @@ export default function SlideCarousel({ slides }: { slides: Slide[] }) {
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        setActive(
-          Math.round(track.scrollLeft / Math.max(1, track.clientWidth)),
-        );
+        const w = Math.max(1, track.clientWidth);
+        const at = Math.round(track.scrollLeft / w);
+        if (targetRef.current !== null) {
+          // Done once the scroll settles on the target slide
+          if (at === targetRef.current && Math.abs(track.scrollLeft - at * w) < 2) {
+            targetRef.current = null;
+          }
+          return;
+        }
+        setActive(at);
       });
     };
     track.addEventListener("scroll", onScroll, { passive: true });
@@ -60,10 +71,16 @@ export default function SlideCarousel({ slides }: { slides: Slide[] }) {
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    track.scrollTo({
-      left: next * track.clientWidth,
-      behavior: reduce ? "auto" : "smooth",
-    });
+    const left = next * track.clientWidth;
+    targetRef.current = Math.abs(track.scrollLeft - left) < 2 ? null : next;
+    // If a swipe interrupts the scroll, stop waiting and follow the scroll position again
+    window.clearTimeout(targetTimer.current);
+    targetTimer.current = window.setTimeout(() => {
+      if (targetRef.current === null) return;
+      targetRef.current = null;
+      setActive(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
+    }, 1500);
+    track.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
     setActive(next);
   };
 
