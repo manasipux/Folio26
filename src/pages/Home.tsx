@@ -3,6 +3,8 @@ import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { about, home, projects, resume, site } from "../content";
 import { withBase } from "../components/common/LazyImage";
 import ProjectCard from "../components/work/ProjectCard";
+import ClearWord from "../components/home/ClearWord";
+import TangledWords from "../components/home/TangledWords";
 import HeavyWord from "../components/home/HeavyWord";
 import StackedWord from "../components/home/StackedWord";
 import { badgeBeep } from "../components/home/badgeBeep";
@@ -22,7 +24,7 @@ export default function Home() {
   usePageTitle();
   const ed = home.editorial;
   const featured = projects;
-  // Headline: one of two versions, each with a small quirk on one word (see content.ts).
+  // Headline: one of three versions, each with a small quirk (see content.ts).
   // Preview builds (VITE_HERO_SWITCH=1) get a switch to compare them.
   const [variant, setVariant] = useState(ed.heroVariant);
 
@@ -101,25 +103,25 @@ export default function Home() {
           <p className="home__label">
             {site.name} · {ed.label}
           </p>
-          <h1 className="home__heading">
-            {variant === "stack" ? <HeroStack /> : <HeroHeavy />}
+          <h1 className={`home__heading home__heading--${variant}`}>
+            {variant === "stack" ? <HeroStack /> : variant === "heavy" ? <HeroHeavy /> : <HeroClassic />}
           </h1>
           {import.meta.env.VITE_HERO_SWITCH === "1" && (
             <div className="home__hero-switch" role="group" aria-label="Headline version">
-              {(["heavy", "stack"] as const).map((v, i) => (
+              {(["classic", "heavy", "stack"] as const).map((v, i) => (
                 <button
                   key={v}
                   type="button"
                   aria-pressed={variant === v}
                   onClick={() => setVariant(v)}
                 >
-                  Option {i + 1}
+                  {i === 0 ? "Current" : `Option ${i}`}
                 </button>
               ))}
             </div>
           )}
           <p className="home__intro">
-            <strong>{ed.introLead}</strong> {ed.introRest}
+            <strong>{ed.introLead}</strong> {variant === "classic" ? ed.introRest : ed.introRestNew}
           </p>
         </div>
 
@@ -239,6 +241,38 @@ export default function Home() {
         </div>
       </section>
     </div>
+  );
+}
+
+/** The original headline: one word behind frosted glass, two words with jumbled letters.
+ *  Clearing the glass also untangles the letters. */
+function HeroClassic() {
+  const ed = home.editorial;
+  const [untangled, setUntangled] = useState(false);
+  const [before, after] = home.heading.split(ed.clearWord);
+  const [middle, end] = after === undefined ? [] : after.split(ed.tangledWords);
+  const untangle = () => setUntangled(true);
+  // Don't leave the jumble for a skimming reader to mistake for a typo:
+  // the letters slide into order on their own shortly after the page loads.
+  useEffect(() => {
+    const t = window.setTimeout(untangle, 1800);
+    return () => window.clearTimeout(t);
+  }, []);
+  if (after === undefined) return <>{home.heading}</>;
+  return (
+    <>
+      {before}
+      <ClearWord onClear={untangle}>{ed.clearWord}</ClearWord>
+      {end === undefined ? (
+        after
+      ) : (
+        <>
+          {middle}
+          <TangledWords text={ed.tangledWords} untangled={untangled} onUntangle={untangle} />
+          {end}
+        </>
+      )}
+    </>
   );
 }
 

@@ -146,12 +146,17 @@
 }
 
 .home__heading {
-  max-width: 24ch;
+  max-width: 20ch;
   font-size: var(--fs-display);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+.home__heading--heavy,
+.home__heading--stack {
+  max-width: 24ch;
 }
 
 .home__light {

@@ -59,8 +59,12 @@ export const home = {
   // Editorial homepage. Its headline and intro reuse `heading` and `intro` below.
   editorial: {
     label: 'UX Designer · Enterprise AI',
-    // Which headline the homepage shows: 'heavy' or 'stack'
-    heroVariant: 'heavy' as 'heavy' | 'stack',
+    // Which headline the homepage shows: 'classic' (clarity / complex systems), 'heavy' or 'stack'
+    heroVariant: 'classic' as 'classic' | 'heavy' | 'stack',
+    // classic: this word in the headline starts frosted; rubbing it wipes the glass away
+    clearWord: 'clarity',
+    // classic: these words start with their letters jumbled; they untangle on hover, or once the word above is cleared
+    tangledWords: 'complex systems',
     // "Heavy" starts in the boldest weight, sitting low, and eases to regular; "light" is set thin
     heroHeavy: { text: 'I design light interfaces for heavy requirements.', heavyWord: 'heavy', lightWord: 'light' },
     // "requirements" starts with faint copies stacked behind it, which collapse into one.
@@ -79,6 +83,9 @@ export const home = {
     // Intro under the headline: the first part is set in black, the rest in grey.
     introLead: 'I’ve spent five years in B2B enterprise UX,',
     introRest:
+      'designing for environments where simplicity isn’t about reducing features, but about creating clarity within complexity.',
+    // Intro for the 'heavy' and 'stack' headlines
+    introRestNew:
       'where simplicity isn’t about cutting features. It’s about meeting every requirement without making people work harder for it.',
     workHeading: 'Work',
     allWork: 'All work',
@@ -93,7 +100,7 @@ export const home = {
 
   // Printed on the ID card. heading = the big line, intro = the small print
   // (the small print is hidden on narrow phones, where the card is small).
-  heading: 'I design light interfaces for heavy requirements.',
+  heading: 'I’m a UX designer who enjoys bringing clarity to complex systems.',
   intro:
     'I design for complex enterprise environments where simplicity isn’t about reducing features, but about creating clarity within complexity.',
   hint: 'Pick something up off the desk',
