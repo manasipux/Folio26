@@ -59,10 +59,21 @@ export const home = {
   // Editorial homepage. Its headline and intro reuse `heading` and `intro` below.
   editorial: {
     label: 'UX Designer · Enterprise AI',
-    // This word in the headline starts frosted; rubbing it wipes the glass away
+    // Which headline the homepage shows: 'classic' (clarity / complex systems), 'heavy' or 'stack'
+    heroVariant: 'classic' as 'classic' | 'heavy' | 'stack',
+    // classic: this word in the headline starts frosted; rubbing it wipes the glass away
     clearWord: 'clarity',
-    // These words start with their letters jumbled; they untangle on hover, or once the word above is cleared
+    // classic: these words start with their letters jumbled; they untangle on hover, or once the word above is cleared
     tangledWords: 'complex systems',
+    // "Heavy" starts in the boldest weight, sitting low, and eases to regular; "light" is set thin
+    heroHeavy: { text: 'I design light interfaces for heavy requirements.', heavyWord: 'heavy', lightWord: 'light' },
+    // "requirements" starts with faint copies stacked behind it, which collapse into one.
+    // quiet is set in grey, claim in black.
+    heroStack: {
+      quiet: 'Hundreds of requirements,',
+      claim: 'designed into one simple screen.',
+      stackWord: 'requirements',
+    },
     // Printed on the ID card. Clicking the card opens the About section under the headline.
     card: { role: 'UX Designer\nEnterprise AI', band: 'IBM' },
     cardHint: 'Click my ID card to get to know me',
@@ -73,6 +84,9 @@ export const home = {
     introLead: 'I’ve spent five years in B2B enterprise UX,',
     introRest:
       'designing for environments where simplicity isn’t about reducing features, but about creating clarity within complexity.',
+    // Intro for the 'heavy' and 'stack' headlines
+    introRestNew:
+      'where simplicity isn’t about cutting features. It’s about meeting every requirement without making people work harder for it.',
     workHeading: 'Work',
     allWork: 'All work',
     aboutHeading: 'About',
@@ -232,6 +246,8 @@ export type Project = {
     errors?: ErrorStateSet;
     /** Inline persona: the first match of `trigger` in the problem text opens a card. */
     persona?: { trigger: string } & Persona;
+    /** Two short step lists under the problem: the old workflow and the new one */
+    beforeAfter?: { before: { label: string; steps: string[] }; after: { label: string; steps: string[] } };
   };
 };
 
@@ -316,9 +332,9 @@ const allProjects: Project[] = [
       team: 'Product manager, engineering',
       tools: 'Figma, Carbon Design System',
       overview:
-        'watsonx Orchestrate lets enterprises build AI agents. An agent only becomes useful once it lives where people already work, so builders have to deploy it to channels like Microsoft Teams, Slack, WhatsApp and Facebook Messenger, and, for voice agents, choose how it listens and speaks. I designed the configuration flows for both.',
+        'watsonx Orchestrate lets enterprises build AI agents. To be useful, an agent has to reach people where they work: Teams, Slack, WhatsApp and more, and for voice agents, a way to listen and speak. I designed the configuration flows for both.',
       problem:
-        'For a builder (our persona, Bob), “connect a channel” is not one form but many. Each channel needs credentials created in a different product. The same channel needs a different connection depending on where Orchestrate runs: IBM Cloud, AWS or on-premises. Draft and live environments each hold their own setup. Voice adds speech-to-text and text-to-speech providers such as ElevenLabs and Deepgram, whose documentation lists far more parameters than most builders will ever touch. Requirements arrived as a PM epic with fields and acceptance criteria. My job was deciding how a builder actually gets through them.',
+        'For a builder (our persona, Bob), “connect a channel” is many forms, not one. Credentials live in a different product for each channel, the connection changes with where Orchestrate runs (IBM Cloud, AWS or on-premises), and draft and live environments each hold their own setup. Voice adds providers like ElevenLabs and Deepgram, with far more parameters than most builders need. The requirements came as a PM epic; my job was deciding how a builder actually gets through them.',
       process: [
         {
           heading: 'Start from what already worked',
@@ -630,9 +646,29 @@ const allProjects: Project[] = [
       team: 'Product manager, architect, engineering',
       tools: 'Figma, Figma Make, Carbon Design System',
       overview:
-        'Agent Assist is the AI assistant in watsonx Orchestrate that sits beside a human care agent during live conversations, suggesting responses and surfacing answers. It’s an app that runs inside whichever contact-center (CCaaS) platform a business uses; here, Genesys. I designed real-time translation for it: customer messages arrive in English, and agents reply in the customer’s own language.',
+        'Agent Assist is the AI assistant in watsonx Orchestrate that sits beside a human care agent in live conversations. It runs inside whichever contact-center (CCaaS) platform a business uses; here, Genesys. I designed its real-time translation: customers’ messages arrive in English, and agents reply in the customer’s language.',
       problem:
-        'Customers write in many languages, but agents work in English. Before this, agents copied each customer message into a separate translator widget by hand, translated their reply the same way, and pasted it back, all while the customer waited. Agent Assist also doesn’t send messages itself: agents chat with customers in the host platform, Genesys in this case. So translation had to work in both directions, keep pace with a live chat, and still get the reply into a window Agent Assist doesn’t control.',
+        'Customers write in many languages, but agents work in English. Before this, agents ran every message through a separate translator widget by hand, in and out, while the customer waited. And Agent Assist doesn’t send messages itself; agents chat in Genesys. So translation had to work both ways, keep pace with a live chat, and land the reply in a window Agent Assist doesn’t control.',
+      beforeAfter: {
+        before: {
+          label: 'Before: per message',
+          steps: [
+            'Copy the customer’s message',
+            'Paste it into a translator widget',
+            'Write a reply in English',
+            'Translate the reply in the widget',
+            'Copy it into Genesys',
+          ],
+        },
+        after: {
+          label: 'With Agent Assist',
+          steps: [
+            'Read the message, already in English',
+            'Copy & Translate a reply in one click',
+            'Paste into Genesys',
+          ],
+        },
+      },
       process: [
         {
           heading: 'Follow the conversation, both ways',
@@ -958,6 +994,7 @@ export const caseStudyLabels = {
   process: 'Process',
   outcome: 'Outcome',
   decisions: 'Key decisions',
+  why: 'Why',
   spotlights: 'The experience',
   next: 'Next project',
 };

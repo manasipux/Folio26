@@ -2,8 +2,8 @@
 .footer {
   margin-top: var(--space-8);
   padding: clamp(3rem, 6vw, 5rem) var(--space-6) var(--space-6) calc(var(--nav-rail) + var(--space-6));
-  background: var(--c-ink);
-  color: var(--c-ink-inverse);
+  background: var(--c-dark);
+  color: var(--c-on-dark);
   outline: none;
   scroll-margin-top: var(--space-6);
 }
@@ -85,7 +85,7 @@
   background-size: 100% 1px;
 }
 .footer__link:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--c-on-dark);
   outline-offset: 4px;
 }
 

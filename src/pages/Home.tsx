@@ -5,6 +5,8 @@ import { withBase } from "../components/common/LazyImage";
 import ProjectCard from "../components/work/ProjectCard";
 import ClearWord from "../components/home/ClearWord";
 import TangledWords from "../components/home/TangledWords";
+import HeavyWord from "../components/home/HeavyWord";
+import StackedWord from "../components/home/StackedWord";
 import { badgeBeep } from "../components/home/badgeBeep";
 import { usePageTitle } from "../components/common/usePageTitle";
 import "./Work.css";
@@ -22,18 +24,9 @@ export default function Home() {
   usePageTitle();
   const ed = home.editorial;
   const featured = projects;
-  // Headline play: one word behind frosted glass, two words with jumbled letters.
-  // Clearing the glass also untangles the letters.
-  const [untangled, setUntangled] = useState(false);
-  const [before, after] = home.heading.split(ed.clearWord);
-  const [middle, end] = after === undefined ? [] : after.split(ed.tangledWords);
-  const untangle = () => setUntangled(true);
-  // Don't leave the jumble for a skimming reader to mistake for a typo:
-  // the letters slide into order on their own shortly after the page loads.
-  useEffect(() => {
-    const t = window.setTimeout(untangle, 1800);
-    return () => window.clearTimeout(t);
-  }, []);
+  // Headline: one of three versions, each with a small quirk (see content.ts).
+  // Preview builds (VITE_HERO_SWITCH=1) get a switch to compare them.
+  const [variant, setVariant] = useState(ed.heroVariant);
 
   // About opens from the ID card, or arrives open via /#about
   const { hash, key } = useLocation();
@@ -110,31 +103,25 @@ export default function Home() {
           <p className="home__label">
             {site.name} · {ed.label}
           </p>
-          <h1 className="home__heading">
-            {after === undefined ? (
-              home.heading
-            ) : (
-              <>
-                {before}
-                <ClearWord onClear={untangle}>{ed.clearWord}</ClearWord>
-                {end === undefined ? (
-                  after
-                ) : (
-                  <>
-                    {middle}
-                    <TangledWords
-                      text={ed.tangledWords}
-                      untangled={untangled}
-                      onUntangle={untangle}
-                    />
-                    {end}
-                  </>
-                )}
-              </>
-            )}
+          <h1 className={`home__heading home__heading--${variant}`}>
+            {variant === "stack" ? <HeroStack /> : variant === "heavy" ? <HeroHeavy /> : <HeroClassic />}
           </h1>
+          {import.meta.env.VITE_HERO_SWITCH === "1" && (
+            <div className="home__hero-switch" role="group" aria-label="Headline version">
+              {(["classic", "heavy", "stack"] as const).map((v, i) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={variant === v}
+                  onClick={() => setVariant(v)}
+                >
+                  {i === 0 ? "Current" : `Option ${i}`}
+                </button>
+              ))}
+            </div>
+          )}
           <p className="home__intro">
-            <strong>{ed.introLead}</strong> {ed.introRest}
+            <strong>{ed.introLead}</strong> {variant === "classic" ? ed.introRest : ed.introRestNew}
           </p>
         </div>
 
@@ -271,5 +258,79 @@ export default function Home() {
         </div>
       </section>
     </div>
+  );
+}
+
+/** The original headline: one word behind frosted glass, two words with jumbled letters.
+ *  Clearing the glass also untangles the letters. */
+function HeroClassic() {
+  const ed = home.editorial;
+  const [untangled, setUntangled] = useState(false);
+  const [before, after] = home.heading.split(ed.clearWord);
+  const [middle, end] = after === undefined ? [] : after.split(ed.tangledWords);
+  const untangle = () => setUntangled(true);
+  // Don't leave the jumble for a skimming reader to mistake for a typo:
+  // the letters slide into order on their own shortly after the page loads.
+  useEffect(() => {
+    const t = window.setTimeout(untangle, 1800);
+    return () => window.clearTimeout(t);
+  }, []);
+  if (after === undefined) return <>{home.heading}</>;
+  return (
+    <>
+      {before}
+      <ClearWord onClear={untangle}>{ed.clearWord}</ClearWord>
+      {end === undefined ? (
+        after
+      ) : (
+        <>
+          {middle}
+          <TangledWords text={ed.tangledWords} untangled={untangled} onUntangle={untangle} />
+          {end}
+        </>
+      )}
+    </>
+  );
+}
+
+/** Splits text around the first occurrence of a word: [before, after] */
+function around(text: string, word: string): [string, string] {
+  const i = text.indexOf(word);
+  return i < 0 ? [text, ""] : [text.slice(0, i), text.slice(i + word.length)];
+}
+
+function HeroHeavy() {
+  const h = home.editorial.heroHeavy;
+  // The two words can come in either order
+  const parts = h.text.split(new RegExp(`(${h.heavyWord}|${h.lightWord})`));
+  return (
+    <>
+      {parts.map((part, i) =>
+        part === h.heavyWord ? (
+          <HeavyWord key={i} text={part} />
+        ) : part === h.lightWord ? (
+          <span key={i} className="home__light">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
+function HeroStack() {
+  const h = home.editorial.heroStack;
+  const [before, after] = around(h.quiet, h.stackWord);
+  return (
+    <>
+      <span className="home__heading-quiet">
+        {before}
+        {h.quiet.includes(h.stackWord) && <StackedWord text={h.stackWord} />}
+        {after}{" "}
+      </span>
+      {h.claim}
+    </>
   );
 }

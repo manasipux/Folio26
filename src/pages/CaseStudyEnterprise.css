@@ -4,21 +4,14 @@
    Scoped to .cs, so the rest of the site keeps its own style.
    ============================================================ */
 body:has(.cs) {
-  background: #f3eee6;
+  background: var(--c-bg);
 }
 
 .cs {
-  --c-bg: #f3eee6;
-  --c-surface: #faf7f2;
-  --c-surface-2: #ebe5da;
-  --c-ink: #111111;
-  --c-ink-muted: #5e584f;
-  --c-dark: #111111;
-  --c-lavender: #faf7f2;       /* cards → white */
-  --c-lavender-2: #ddd5c8;     /* hairlines */
-  --c-purple: #c9c0b1;         /* decorative borders → grey */
-  --c-purple-deep: #111111;    /* accent text → ink */
-  --c-focus: #111111;
+  --c-lavender: var(--c-surface);       /* cards */
+  --c-lavender-2: var(--c-hairline);    /* hairlines */
+  --c-purple: var(--c-border);          /* decorative borders */
+  --c-purple-deep: var(--c-accent);     /* accent text */
   --radius-sm: 2px;
   --radius-md: 2px;
   --radius-lg: 2px;
@@ -34,7 +27,7 @@ body:has(.cs) {
   border: 0;
   border-radius: 0;
   background: none;
-  color: #5e584f;
+  color: var(--c-ink-muted);
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -51,19 +44,20 @@ body:has(.cs) {
 .cs__eyebrow,
 .cs__meta dt,
 .cs__next-label {
+  color: var(--c-accent);
   letter-spacing: 0.08em;
   font-size: 0.75rem;
 }
 
 .cs__context {
-  border-left: 1px solid #111111;
+  border-left: 1px solid var(--c-accent);
 }
 
 /* Meta: a summary strip between two rules */
 .cs__meta {
   border: 0;
-  border-top: 1px solid #111111;
-  border-bottom: 1px solid #ddd5c8;
+  border-top: 1px solid var(--c-accent);
+  border-bottom: 1px solid var(--c-hairline);
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -71,7 +65,7 @@ body:has(.cs) {
 
 .cs__hero,
 .cs__gallery figure {
-  border: 1px solid #ddd5c8;
+  border: 1px solid var(--c-hairline);
   box-shadow: none;
 }
 
@@ -82,11 +76,11 @@ body:has(.cs) {
 /* Tables */
 .cs__table-wrap {
   border-width: 1px;
-  background: #faf7f2;
+  background: var(--c-surface);
 }
 .cs__table thead th {
-  background: #ebe5da;
-  color: #111111;
+  background: var(--c-surface-2);
+  color: var(--c-ink);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 0.75rem;
@@ -97,15 +91,15 @@ body:has(.cs) {
   padding-left: 0;
   padding-right: 0;
   border: 0;
-  border-top: 1px solid #111111;
+  border-top: 1px solid var(--c-accent);
   border-radius: 0;
   background: none;
   box-shadow: none;
-  color: #111111;
+  color: var(--c-ink);
 }
 .cs__decision-why {
-  border-top-color: #ddd5c8;
-  color: #5e584f;
+  border-top-color: var(--c-hairline);
+  color: var(--c-ink-muted);
 }
 
 /* Callout: the one solid band, in ink, labelled with an AI chip */
@@ -114,7 +108,7 @@ body:has(.cs) {
   justify-items: start;
   gap: var(--space-4);
   border-radius: 0;
-  background: #111111;
+  background: var(--c-dark);
 }
 .cs .cs__callout-chip {
   display: inline-flex;
@@ -128,7 +122,7 @@ body:has(.cs) {
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0;
-  color: #ffffff;
+  color: var(--c-on-dark);
 }
 .cs .cs__callout-chip svg {
   flex: none;
@@ -155,7 +149,7 @@ body:has(.cs) {
   justify-content: flex-end;
   gap: var(--space-2);
   padding-top: var(--space-4);
-  border-top: 1px solid #ddd5c8;
+  border-top: 1px solid var(--c-hairline);
 }
 .cs__stats dd {
   margin: 0;
@@ -164,13 +158,13 @@ body:has(.cs) {
   line-height: 0.95;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  color: #111111;
+  color: var(--c-ink);
 }
 .cs__stats dt {
   max-width: 26ch;
   font-size: var(--fs-base);
   line-height: 1.45;
-  color: #5e584f;
+  color: var(--c-ink-muted);
 }
 .cs__outcome-body > p {
   max-width: 62ch;
@@ -178,12 +172,12 @@ body:has(.cs) {
   line-height: 1.55;
 }
 
-/* Outcome: open section under a black rule */
+/* Outcome: open section under an accent rule */
 .cs__outcome {
   padding-left: 0;
   padding-right: 0;
   border: 0;
-  border-top: 1px solid #111111;
+  border-top: 1px solid var(--c-accent);
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -191,34 +185,34 @@ body:has(.cs) {
 
 .cs__spotlight img,
 .cs__spotlight video {
-  border: 1px solid #ddd5c8;
+  border: 1px solid var(--c-hairline);
   box-shadow: none;
 }
 .cs__spotlight li::marker {
-  color: #111111;
+  color: var(--c-accent);
 }
 
 .cs__next {
   border: 0;
-  border-top: 1px solid #111111;
+  border-top: 1px solid var(--c-accent);
   border-radius: 0;
   background: none;
   box-shadow: none;
 }
 .cs__next:hover {
-  background: #ece6dc;
+  background: var(--c-surface-3);
 }
 
 /* Process cards and carousel */
 .cs .pstack__card {
   border-width: 1px;
-  border-color: #ddd5c8;
+  border-color: var(--c-hairline);
   box-shadow: 0 -1px 0 rgb(17 17 17 / 0.03), 0 -6px 14px -12px rgb(17 17 17 / 0.18);
 }
 
 /* Persona badge: ink band */
 .cs .peek__band {
-  background: #111111;
+  background: var(--c-dark);
 }
 
 .cs .peek__card {
@@ -228,7 +222,7 @@ body:has(.cs) {
   border-radius: 7px 7px 0 0;
 }
 .cs .peek__photo {
-  background: linear-gradient(160deg, #ebe5da, #ddd5c8);
+  background: linear-gradient(160deg, var(--c-surface-2), var(--c-hairline));
 }
 
 /* How I handle errors */
@@ -242,10 +236,10 @@ body:has(.cs) {
 }
 .cs__errors-list li {
   padding: var(--space-3) var(--space-4);
-  border: 1px solid #ddd5c8;
-  border-left: 2px solid #111111;
+  border: 1px solid var(--c-hairline);
+  border-left: 2px solid var(--c-accent);
   border-radius: 0;
-  background: #faf7f2;
+  background: var(--c-surface);
   font-size: var(--fs-base);
   font-weight: 500;
 }
@@ -287,5 +281,124 @@ body:has(.cs) {
   }
   .cs .pstack__card h3 {
     font-size: 1.125rem;
+  }
+}
+
+/* Key decisions: the reasoning sits behind a "Why" toggle */
+.cs__decision-why {
+  margin-top: 0;
+  padding-top: var(--space-2);
+  opacity: 1;
+}
+.cs__decision-why summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  list-style: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-accent);
+  cursor: pointer;
+}
+.cs__decision-why summary::-webkit-details-marker {
+  display: none;
+}
+.cs__decision-why summary::after {
+  content: "";
+  width: 0.42em;
+  height: 0.42em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.12em) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.cs__decision-why[open] summary::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+.cs__decision-why summary:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.cs__decision-why p {
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--c-ink-muted);
+}
+
+/* Problem: the old workflow next to the new one */
+.cs__ba {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  font-size: var(--fs-sm);
+}
+.cs__ba-col {
+  padding: var(--space-4);
+  border: 1px solid var(--c-hairline);
+  border-radius: 4px;
+  background: var(--c-surface);
+}
+.cs__ba-col--after {
+  border-color: transparent;
+  background: var(--c-dark);
+  color: var(--c-on-dark);
+}
+.cs__ba-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+.cs__ba-col--after .cs__ba-label {
+  color: inherit;
+}
+.cs__ba-count {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.75;
+}
+.cs__ba-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ba;
+}
+.cs__ba-steps li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: baseline;
+  gap: 0.5rem;
+  line-height: 1.4;
+  counter-increment: ba;
+}
+.cs__ba-steps li::before {
+  content: counter(ba);
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.7;
+  translate: 0 -0.1em;
+}
+@media (max-width: 767px) {
+  .cs__ba {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

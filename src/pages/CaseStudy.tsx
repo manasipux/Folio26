@@ -98,7 +98,56 @@ export default function CaseStudy({ standalone = false }: { standalone?: boolean
             );
           })()}
         </p>
+        {cs.beforeAfter && (
+          <div className="cs__ba">
+            {(['before', 'after'] as const).map((k) => (
+              <div key={k} className={`cs__ba-col cs__ba-col--${k}`}>
+                <p className="cs__ba-label">
+                  {cs.beforeAfter![k].label}
+                  <span className="cs__ba-count">
+                    {cs.beforeAfter![k].steps.length} steps
+                  </span>
+                </p>
+                <ol className="cs__ba-steps">
+                  {cs.beforeAfter![k].steps.map((st) => (
+                    <li key={st}>{st}</li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
+
+      {cs.spotlights && cs.spotlights.length > 0 && (
+        <section className="cs__section cs__section--stack" aria-labelledby="cs-spotlights">
+          <h2 id="cs-spotlights">{L.spotlights}</h2>
+          <div className="cs__spotlights">
+            {cs.spotlights.map((sp, i) => (
+              <article key={i} className={`cs__spotlight${sp.wide ? ' cs__spotlight--wide' : ''}`}>
+                {sp.slides && sp.slides.length > 0 ? (
+                  <SlideCarousel slides={sp.slides} />
+                ) : (
+                  <figure>
+                    <Media image={sp.image} />
+                    {sp.image.caption && <figcaption>{sp.image.caption}</figcaption>}
+                  </figure>
+                )}
+                <div className="cs__spotlight-text">
+                  <p className="cs__spotlight-label">{sp.label}</p>
+                  <h3>{sp.title}</h3>
+                  {sp.body && <p>{sp.body}</p>}
+                  <ul>
+                    {sp.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="cs__section" aria-labelledby="cs-process">
         <h2 id="cs-process">{L.process}</h2>
@@ -158,40 +207,13 @@ export default function CaseStudy({ standalone = false }: { standalone?: boolean
               <li key={i}>
                 <h3>{d.title}</h3>
                 {d.summary && <p className="cs__decision-summary">{d.summary}</p>}
-                <p className="cs__decision-why">{d.body}</p>
+                <details className="cs__decision-why">
+                  <summary>{L.why}</summary>
+                  <p>{d.body}</p>
+                </details>
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {cs.spotlights && cs.spotlights.length > 0 && (
-        <section className="cs__section cs__section--stack" aria-labelledby="cs-spotlights">
-          <h2 id="cs-spotlights">{L.spotlights}</h2>
-          <div className="cs__spotlights">
-            {cs.spotlights.map((sp, i) => (
-              <article key={i} className={`cs__spotlight${sp.wide ? ' cs__spotlight--wide' : ''}`}>
-                {sp.slides && sp.slides.length > 0 ? (
-                  <SlideCarousel slides={sp.slides} />
-                ) : (
-                  <figure>
-                    <Media image={sp.image} />
-                    {sp.image.caption && <figcaption>{sp.image.caption}</figcaption>}
-                  </figure>
-                )}
-                <div className="cs__spotlight-text">
-                  <p className="cs__spotlight-label">{sp.label}</p>
-                  <h3>{sp.title}</h3>
-                  {sp.body && <p>{sp.body}</p>}
-                  <ul>
-                    {sp.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
         </section>
       )}
 

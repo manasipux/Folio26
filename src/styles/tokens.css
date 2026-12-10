@@ -7,7 +7,7 @@
 :root {
   /* Font — swap to Maison Neue later by changing this one line
      (and loading the font in index.html / via @font-face). */
-  --font-sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
 
   /* Type scale: 64 / 48 large, 24 small; fluid down on mobile */
   --fs-display: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);      /* 64px */
@@ -20,24 +20,29 @@
   --lh-tight: 1.15;
   --lh-body: 1.55;
 
-  /* Palette — neutrals */
-  --c-bg: #f3eee6;             /* warm off-white page */
-  --c-surface: #faf7f2;        /* light grey card */
-  --c-surface-2: #ebe5da;      /* nav squares, placeholders */
-  --c-ink: #111111;            /* main text  (16.9:1 on white) */
-  --c-ink-muted: #5e584f;      /* secondary  (7.6:1 on white, 6.1:1 on lavender) */
-  --c-ink-inverse: #ffffff;
-  --c-dark: #111111;           /* active nav, label chips */
+  /* Palette — Ocean & ivory: ocean blue for headings and every dark surface, on ivory */
+  --c-bg: #fffef9;             /* ivory page */
+  --c-surface: #ffffff;        /* cards */
+  --c-surface-2: #eef2f2;      /* nav squares, placeholders */
+  --c-surface-3: #f2f5f4;      /* active tab in case-study tabs */
+  --c-hairline: #dde6eb;       /* thin dividers */
+  --c-border: #c0d2e0;         /* decorative borders */
+  --c-ink: #1b2c3c;            /* main text (14.1:1 on ivory) */
+  --c-ink-muted: #516270;      /* secondary (6.2:1 on ivory, 5.6:1 on surface-2) */
+  --c-accent: #0b5497;         /* ocean: headlines, section headings, outcome figures (7.6:1) */
+  --c-dark: #0b5497;           /* dark surfaces: nav tab, footer, ID band, callouts */
+  --c-on-dark: #fffef9;        /* text and icons on --c-dark */
+  --c-ink-inverse: var(--c-on-dark);
 
   /* Palette — accents */
-  --c-lavender: #faf7f2;       /* project cards */
-  --c-lavender-2: #ddd5c8;     /* hover */
-  --c-purple: #c9c0b1;         /* borders (decorative) */
-  --c-purple-deep: #111111;    /* text/icons on lavender (6.4:1) */
-  --c-pink: #ebe5da;           /* pill tags */
-  --c-pink-ink: #111111;       /* text on pink (8.3:1) */
+  --c-lavender: var(--c-surface);       /* project cards */
+  --c-lavender-2: var(--c-hairline);     /* hover */
+  --c-purple: var(--c-border);         /* borders (decorative) */
+  --c-purple-deep: var(--c-accent); /* accent text and icons */
+  --c-pink: var(--c-surface-2);           /* pill tags */
+  --c-pink-ink: var(--c-ink);       /* text on pink (8.3:1) */
 
-  --c-focus: #111111;
+  --c-focus: var(--c-ink);
 
   /* Shape + depth */
   --radius-sm: 2px;
