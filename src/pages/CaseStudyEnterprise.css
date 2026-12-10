@@ -11,7 +11,7 @@ body:has(.cs) {
   --c-lavender: var(--c-surface);       /* cards */
   --c-lavender-2: var(--c-hairline);    /* hairlines */
   --c-purple: var(--c-border);          /* decorative borders */
-  --c-purple-deep: var(--c-ink);        /* accent text → ink */
+  --c-purple-deep: var(--c-accent);     /* accent text */
   --radius-sm: 2px;
   --radius-md: 2px;
   --radius-lg: 2px;
@@ -44,18 +44,19 @@ body:has(.cs) {
 .cs__eyebrow,
 .cs__meta dt,
 .cs__next-label {
+  color: var(--c-accent);
   letter-spacing: 0.08em;
   font-size: 0.75rem;
 }
 
 .cs__context {
-  border-left: 1px solid var(--c-ink);
+  border-left: 1px solid var(--c-accent);
 }
 
 /* Meta: a summary strip between two rules */
 .cs__meta {
   border: 0;
-  border-top: 1px solid var(--c-ink);
+  border-top: 1px solid var(--c-accent);
   border-bottom: 1px solid var(--c-hairline);
   border-radius: 0;
   background: none;
@@ -90,7 +91,7 @@ body:has(.cs) {
   padding-left: 0;
   padding-right: 0;
   border: 0;
-  border-top: 1px solid var(--c-ink);
+  border-top: 1px solid var(--c-accent);
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -171,12 +172,12 @@ body:has(.cs) {
   line-height: 1.55;
 }
 
-/* Outcome: open section under a black rule */
+/* Outcome: open section under an accent rule */
 .cs__outcome {
   padding-left: 0;
   padding-right: 0;
   border: 0;
-  border-top: 1px solid var(--c-ink);
+  border-top: 1px solid var(--c-accent);
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -188,12 +189,12 @@ body:has(.cs) {
   box-shadow: none;
 }
 .cs__spotlight li::marker {
-  color: var(--c-ink);
+  color: var(--c-accent);
 }
 
 .cs__next {
   border: 0;
-  border-top: 1px solid var(--c-ink);
+  border-top: 1px solid var(--c-accent);
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -236,7 +237,7 @@ body:has(.cs) {
 .cs__errors-list li {
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--c-hairline);
-  border-left: 2px solid var(--c-ink);
+  border-left: 2px solid var(--c-accent);
   border-radius: 0;
   background: var(--c-surface);
   font-size: var(--fs-base);

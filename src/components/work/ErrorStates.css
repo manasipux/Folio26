@@ -6,10 +6,10 @@
   gap: var(--space-2);
   margin-top: var(--space-5);
   padding: 0.6rem 1rem;
-  border: 1px solid #111111;
+  border: 1px solid var(--c-ink);
   border-radius: 4px;
   background: transparent;
-  color: #111111;
+  color: var(--c-ink);
   font: inherit;
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -21,7 +21,7 @@
 }
 .errs__open:focus-visible,
 .errs__close:focus-visible {
-  outline: 2px solid #111111;
+  outline: 2px solid var(--c-ink);
   outline-offset: 2px;
 }
 
@@ -31,7 +31,7 @@
   padding: 0;
   border: 1px solid #ddd5c8;
   border-radius: 8px;
-  background: #faf7f2;
+  background: var(--c-surface);
   color: #14181f;
   box-shadow: 0 24px 64px -16px rgb(11 31 58 / 0.45);
 }

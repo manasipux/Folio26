@@ -8,7 +8,7 @@ body:has(.work) {
 }
 
 .work {
-  --c-rule: var(--c-ink);
+  --c-rule: var(--c-accent);
 }
 
 .work .bento {

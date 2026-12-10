@@ -134,3 +134,8 @@
 :root .contact__arrow {
   color: var(--c-ink);
 }
+
+/* Headlines, section headings and outcome figures in the accent (not on dark surfaces) */
+:is(h1, h2, .cs__stats dd):not(.footer *, .cs__callout *) {
+  color: var(--c-accent);
+}

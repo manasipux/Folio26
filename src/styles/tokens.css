@@ -20,24 +20,25 @@
   --lh-tight: 1.15;
   --lh-body: 1.55;
 
-  /* Palette — neutrals */
-  --c-bg: #f3eee6;             /* warm off-white page */
-  --c-surface: #faf7f2;        /* light grey card */
-  --c-surface-2: #ebe5da;      /* nav squares, placeholders */
-  --c-ink: #111111;            /* main text  (16.9:1 on white) */
-  --c-ink-muted: #5e584f;      /* secondary  (7.6:1 on white, 6.1:1 on lavender) */
-  --c-dark: #111111;           /* dark surfaces: nav tab, footer, ID band, callouts */
-  --c-on-dark: #ffffff;        /* text and icons on --c-dark */
+  /* Palette — Ocean & ivory: ocean blue for headings and every dark surface, on ivory */
+  --c-bg: #fffef9;             /* ivory page */
+  --c-surface: #ffffff;        /* cards */
+  --c-surface-2: #eef2f2;      /* nav squares, placeholders */
+  --c-surface-3: #f2f5f4;      /* active tab in case-study tabs */
+  --c-hairline: #dde6eb;       /* thin dividers */
+  --c-border: #c0d2e0;         /* decorative borders */
+  --c-ink: #1b2c3c;            /* main text (14.1:1 on ivory) */
+  --c-ink-muted: #516270;      /* secondary (6.2:1 on ivory, 5.6:1 on surface-2) */
+  --c-accent: #0b5497;         /* ocean: headlines, section headings, outcome figures (7.6:1) */
+  --c-dark: #0b5497;           /* dark surfaces: nav tab, footer, ID band, callouts */
+  --c-on-dark: #fffef9;        /* text and icons on --c-dark */
   --c-ink-inverse: var(--c-on-dark);
-  --c-surface-3: #ece6dc;      /* active tab in case-study tabs */
-  --c-hairline: #ddd5c8;       /* thin dividers */
-  --c-border: #c9c0b1;         /* decorative borders */
 
   /* Palette — accents */
   --c-lavender: var(--c-surface);       /* project cards */
   --c-lavender-2: var(--c-hairline);     /* hover */
   --c-purple: var(--c-border);         /* borders (decorative) */
-  --c-purple-deep: var(--c-ink);    /* text/icons on lavender (6.4:1) */
+  --c-purple-deep: var(--c-accent); /* accent text and icons */
   --c-pink: var(--c-surface-2);           /* pill tags */
   --c-pink-ink: var(--c-ink);       /* text on pink (8.3:1) */
 
