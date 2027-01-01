@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { bubbleFrames, bubbleSpot, placeFx, react, spinsAboutMiddle } from './thingReactions';
 import { Link } from 'react-router-dom';
 import { caseStudyLabels as L, projects, type Project } from '../../content';
 import LazyImage, { withBase } from '../common/LazyImage';
@@ -13,23 +14,86 @@ function Phone({ children, className = '' }: { children: React.ReactNode; classN
   );
 }
 
-/** One big object at a time, swapping every couple of seconds. Holds still with reduced motion. */
-function ThingCycle({ things, caption }: { things: string[]; caption?: string }) {
+type Thing = { key: string; name: string; src: string; say: string };
+
+/**
+ * One big object at a time, swapping every couple of seconds. Poke one (hover
+ * with a mouse, or tap) and it reacts as it does on the live site. The cycle
+ * waits while you play. With reduced motion it holds still and only the bubble shows.
+ */
+function ThingCycle({ things, caption }: { things: Thing[]; caption?: string }) {
   const [i, setI] = useState(0);
+  const hold = useRef(false); // pointer over it, or mid-reaction
+  const busy = useRef(false);
+  const stage = useRef<HTMLButtonElement>(null);
+  const pic = useRef<HTMLSpanElement>(null);
+  const img = useRef<HTMLImageElement>(null);
+  const shade = useRef<HTMLSpanElement>(null);
+  const fx = useRef<HTMLSpanElement>(null);
+  const say = useRef<HTMLElement>(null);
+  const reduce = useRef(false);
+
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Preload so each swap is instant
-    things.forEach((t) => (new Image().src = withBase(t)));
-    const id = window.setInterval(() => setI((n) => (n + 1) % things.length), 1800);
+    reduce.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce.current) return;
+    things.forEach((t) => (new Image().src = withBase(t.src)));
+    const id = window.setInterval(() => {
+      if (!hold.current) setI((n) => (n + 1) % things.length);
+    }, 1800);
     return () => window.clearInterval(id);
   }, [things]);
+
+  const thing = things[i];
+
+  const poke = () => {
+    if (busy.current || !stage.current || !pic.current || !img.current || !shade.current || !fx.current || !say.current) return;
+    busy.current = true;
+    hold.current = true;
+    const { start } = placeFx(thing.key, fx.current, img.current, stage.current);
+    Object.assign(say.current.style, bubbleSpot(thing.key, start));
+    const h = img.current.getBoundingClientRect().height;
+    pic.current.style.transformOrigin = spinsAboutMiddle.has(thing.key) ? `50% calc(100% - ${h / 2}px)` : '50% 100%';
+    pic.current.style.fontSize = fx.current.style.fontSize;
+    const bubble = say.current.animate(reduce.current ? [{ opacity: 1 }, { opacity: 1 }] : bubbleFrames, { duration: 1300 });
+    const done = reduce.current
+      ? bubble.finished
+      : react[thing.key]({ pic: pic.current, shade: shade.current, fx: fx.current, clip: stage.current }).finished;
+    done.catch(() => {}).then(() => {
+      busy.current = false;
+      if (!stage.current?.matches(':hover')) hold.current = false;
+    });
+  };
+
   return (
-    <div className="sc-cycle" aria-hidden="true">
-      <div className="sc-cycle__stage">
-        <img key={i} className="sc-cycle__thing" src={withBase(things[i])} alt="" />
-        <span className="sc-cycle__shade" />
-      </div>
-      {caption && <p className="sc-cycle__caption">{caption}</p>}
+    <div className="sc-cycle">
+      <button
+        ref={stage}
+        type="button"
+        className="sc-cycle__stage"
+        aria-label={`Poke ${thing.name}`}
+        onClick={poke}
+        onPointerEnter={(e) => {
+          if (e.pointerType !== 'mouse') return;
+          hold.current = true;
+          if (!e.buttons) poke();
+        }}
+        onPointerLeave={() => {
+          if (!busy.current) hold.current = false;
+        }}
+      >
+        <span ref={shade} className="sc-cycle__shade" />
+        <span ref={pic} className="sc-cycle__pic">
+          <img ref={img} key={i} className="sc-cycle__thing" src={withBase(thing.src)} alt="" />
+        </span>
+        <span ref={fx} className="sc-cycle__fx" aria-hidden="true">
+          <em ref={say}>{thing.say}</em>
+        </span>
+      </button>
+      {caption && (
+        <p className="sc-cycle__caption" aria-hidden="true">
+          {caption}
+        </p>
+      )}
     </div>
   );
 }

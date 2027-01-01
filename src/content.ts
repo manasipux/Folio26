@@ -274,7 +274,8 @@ export type Showcase = {
   /** Big line under the title */
   tagline: string;
   /** Cut-out images shown one at a time beside the title, with an optional caption */
-  things?: string[];
+  /** `key` matches the reactions in components/work/thingReactions.ts; `say` is its speech bubble */
+  things?: { key: string; name: string; src: string; say: string }[];
   thingsCaption?: string;
   /** Small facts next to the title, e.g. 'Built with AI' */
   chips: string[];
@@ -880,19 +881,19 @@ const allProjects: Project[] = [
     showcase: {
       tagline: 'Your whole year in Hevy, as a short film starring a mini you.',
       things: [
-        '/images/obr-thing-elephant.webp',
-        '/images/obr-thing-space-station.webp',
-        '/images/obr-thing-truck.webp',
-        '/images/obr-thing-toaster.webp',
-        '/images/obr-thing-statue.webp',
-        '/images/obr-thing-moon.webp',
-        '/images/obr-thing-car.webp',
-        '/images/obr-thing-titanic.webp',
-        '/images/obr-thing-cow.webp',
-        '/images/obr-thing-eiffel.webp',
-        '/images/obr-thing-bus.webp',
-        '/images/obr-thing-shuttle.webp',
-        '/images/obr-thing-airliner.webp',
+        { key: 'elephant', name: 'an elephant', src: '/images/obr-thing-elephant.webp', say: 'Pffft!' },
+        { key: 'station', name: 'the Space Station', src: '/images/obr-thing-space-station.webp', say: 'Wheee' },
+        { key: 'truck', name: 'a truck', src: '/images/obr-thing-truck.webp', say: 'Honk honk' },
+        { key: 'toaster', name: 'a toaster', src: '/images/obr-thing-toaster.webp', say: 'Ding!' },
+        { key: 'liberty', name: 'the Statue of Liberty', src: '/images/obr-thing-statue.webp', say: 'Ta-da!' },
+        { key: 'moon', name: 'the Moon', src: '/images/obr-thing-moon.webp', say: 'Boing' },
+        { key: 'car', name: 'a car', src: '/images/obr-thing-car.webp', say: 'Vroom' },
+        { key: 'liner', name: 'the Titanic', src: '/images/obr-thing-titanic.webp', say: 'Not again' },
+        { key: 'cow', name: 'a cow', src: '/images/obr-thing-cow.webp', say: 'Moo!' },
+        { key: 'eiffel', name: 'the Eiffel Tower', src: '/images/obr-thing-eiffel.webp', say: 'Ooh là là' },
+        { key: 'bus', name: 'a London bus', src: '/images/obr-thing-bus.webp', say: 'Ding ding' },
+        { key: 'shuttle', name: 'a space shuttle', src: '/images/obr-thing-shuttle.webp', say: 'Lift-off!' },
+        { key: 'a380', name: 'an airliner', src: '/images/obr-thing-airliner.webp', say: 'Loop the loop' },
       ],
       thingsCaption: 'It’s bigger than you think.',
       chips: ['Built in a weekend', 'Built with Claude', 'Phone and web'],

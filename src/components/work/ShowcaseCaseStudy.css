@@ -486,11 +486,20 @@
 }
 .sc-cycle__stage {
   position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
   display: grid;
   place-items: end center;
   width: 100%;
-  max-width: 24rem;
-  height: clamp(12rem, 26vw, 20rem);
+  max-width: 20rem;
+  /* Extra headroom above the object for toast, confetti and bubbles */
+  height: clamp(15rem, 30vw, 23rem);
 }
 .sc-cycle__thing {
   /* Absolutely placed so max-height is measured against the stage: tall
@@ -500,7 +509,7 @@
   z-index: 1;
   margin: auto auto 0;
   max-width: 100%;
-  max-height: 100%;
+  max-height: 65%;
   object-fit: contain;
   transform-origin: 50% 100%;
   animation: sc-pop 0.5s var(--ease-out) both;
@@ -534,11 +543,69 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .sc-cycle__stage {
-    height: 11rem;
+    height: 15rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .sc-cycle__thing {
     animation: none;
   }
+}
+
+/* Poking an object: its moving layer, the effects layer and the bubble, in the site's units */
+.sc-cycle__stage:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 8px;
+  border-radius: var(--radius-md);
+}
+.sc-cycle__pic {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.sc-cycle__shade {
+  transform-origin: 50% 50%;
+}
+.sc-cycle__stage.sea .sc-cycle__pic {
+  /* The Titanic sinks through the floor */
+  clip-path: inset(-100vh -100vw 0 -100vw);
+}
+.sc-cycle__fx {
+  /* No z-index of its own, so toast can pop from behind the toaster while
+     sparks and the bubble sit in front */
+  position: absolute;
+  height: 10em;
+  pointer-events: none;
+}
+.sc-cycle__fx i,
+.sc-cycle__fx b,
+.sc-cycle__fx em {
+  position: absolute;
+}
+.sc-cycle__fx i {
+  z-index: 2;
+  border-radius: 50%;
+}
+.sc-cycle__fx b {
+  z-index: 0;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 0.45em 0.45em 0.2em 0.2em;
+  background: #f3c98b;
+  border: 0.2em solid #a8682f;
+}
+.sc-cycle__fx em {
+  z-index: 3;
+  opacity: 0;
+  transform: translate(-50%) rotate(-5deg);
+  padding: 0.4em 0.6em;
+  border-radius: 0.7em;
+  background: #15171c;
+  color: #fff;
+  font-family: inherit;
+  font-size: clamp(0.85rem, 0.6em, 1.1rem);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1;
+  white-space: nowrap;
 }
