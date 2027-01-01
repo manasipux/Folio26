@@ -810,9 +810,9 @@ const allProjects: Project[] = [
       role: '[TODO: your role]',
       timeline: '[TODO: timeline]',
       team: 'Me and a product manager friend [TODO: add their name, if they’re happy to be credited]',
-      tools: '[TODO: tools]',
+      tools: 'Built with AI [TODO: which AI tools you used]',
       overview:
-        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. One Big Rep was our first: it connects to your Hevy account and turns your year of workouts into a short, funny film starring a mini avatar of you.',
+        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. One Big Rep was our first, and we built it using AI. It connects to your Hevy account and turns your year of workouts into a short, funny film starring a mini avatar of you.',
       problem: '[TODO: the idea behind it: what you wanted people to feel, and why a film instead of charts]',
       spotlights: [
         {
