@@ -1,0 +1,350 @@
+/* One-off, phone-first case study. The product's own bright blue leads here. */
+.sc {
+  --sc-blue: #0066d6; /* white text on it: 5.3:1 */
+  --sc-blue-soft: #e6f0fc;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ---------- Phone frame ---------- */
+.sc-phone {
+  width: 100%;
+  max-width: 15rem;
+  padding: 8px;
+  border-radius: 38px;
+  background: #15171c;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.12) inset,
+    0 24px 50px -18px rgb(10 30 60 / 0.45);
+}
+.sc-phone__screen {
+  overflow: hidden;
+  border-radius: 30px;
+  aspect-ratio: 390 / 664;
+  background: #f4f7fb;
+}
+.sc-phone__screen img,
+.sc-phone__screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.sc-phone--hero {
+  max-width: 19rem;
+  justify-self: center;
+  rotate: 3deg;
+}
+.sc-phone--hero .sc-phone__screen {
+  aspect-ratio: 390 / 664;
+}
+.sc-phone--small {
+  max-width: 11rem;
+  padding: 6px;
+  border-radius: 30px;
+}
+.sc-phone--small .sc-phone__screen {
+  border-radius: 24px;
+}
+
+/* ---------- Hero ---------- */
+.sc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-7);
+  margin-top: calc(-1 * var(--space-4));
+  padding: clamp(2rem, 5vw, 4.5rem);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(60% 70% at 80% 30%, rgb(255 255 255 / 0.22), transparent 70%),
+    var(--sc-blue);
+  color: #fff;
+  overflow: hidden;
+}
+.sc-hero__eyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  opacity: 0.9;
+}
+/* Specific enough to beat the site-wide heading colour in editorial.css */
+.sc .sc-hero .sc-hero__title {
+  margin: 0;
+  font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.sc-hero__tagline {
+  margin: var(--space-4) 0 0;
+  max-width: 26ch;
+  font-size: var(--fs-lg);
+  line-height: 1.35;
+}
+.sc-hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-hero__chips li {
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.16);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.sc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-6);
+}
+.sc-hero .sc-btn {
+  background: #fff;
+  color: var(--sc-blue);
+}
+.sc-hero .sc-link {
+  color: #fff;
+}
+
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0.6rem 1.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--sc-blue);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-out);
+}
+.sc-btn:hover {
+  transform: translateY(-2px);
+}
+.sc-link {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-accent);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Meta ---------- */
+.sc-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: calc(-1 * var(--space-5)) 0 0;
+  font-size: var(--fs-sm);
+}
+.sc-meta dt {
+  font-weight: 700;
+  color: var(--c-accent);
+}
+.sc-meta dd {
+  margin: var(--space-1) 0 0;
+  color: var(--c-ink-muted);
+}
+
+/* ---------- Brief ---------- */
+.sc-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-4) var(--space-7);
+  align-items: end;
+}
+.sc-label {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--sc-blue);
+}
+.sc-brief__quote {
+  margin: 0;
+}
+.sc-brief__quote blockquote {
+  margin: 0;
+}
+.sc-brief__quote p {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.sc-brief__quote p::before {
+  content: '“';
+}
+.sc-brief__quote p::after {
+  content: '”';
+}
+.sc-brief__quote figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+.sc-brief__take {
+  margin: 0;
+  padding-left: var(--space-5);
+  border-left: 3px solid var(--sc-blue);
+  font-size: var(--fs-md);
+  color: var(--c-ink-muted);
+}
+
+/* ---------- Sections ---------- */
+.sc-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.sc-heading {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+}
+.sc-intro,
+.sc-body {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--fs-md);
+  color: var(--c-ink-muted);
+}
+
+/* Rows of phones: a grid on wide screens, a swipeable row on phones */
+.sc-row {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+.sc-row:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 6px;
+  border-radius: var(--radius-md);
+}
+
+.sc-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+.sc-step h3 {
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: var(--fs-md);
+}
+.sc-step p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+
+/* Filmstrip: always scrolls sideways, like frames of a film */
+.sc-film {
+  padding: var(--space-7) clamp(1.25rem, 4vw, 3rem);
+  border-radius: var(--radius-xl);
+  background: var(--sc-blue-soft);
+}
+.sc-beats {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-4);
+  scrollbar-width: thin;
+}
+.sc-beat {
+  flex: 0 0 11rem;
+  scroll-snap-align: start;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+.sc-beat__caption {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: #15171c;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Phone + text side by side */
+.sc-split {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.sc-outcome {
+  align-items: flex-start;
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--c-hairline);
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1023px) {
+  .sc-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .sc-phone--hero {
+    max-width: 14rem;
+  }
+  .sc-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sc-brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .sc {
+    gap: var(--space-7);
+  }
+  .sc-hero {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+  }
+  .sc-phone--hero {
+    max-width: 13rem;
+  }
+  .sc-steps {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: var(--space-5);
+    padding-bottom: var(--space-3);
+  }
+  .sc-step {
+    flex: 0 0 70%;
+    scroll-snap-align: start;
+  }
+  .sc-split {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .sc-split > div {
+    justify-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-phone--hero {
+    rotate: none;
+  }
+  .sc-btn {
+    transition: none;
+  }
+}

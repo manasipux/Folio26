@@ -9,6 +9,7 @@ import SlideCarousel from '../components/work/SlideCarousel';
 import Media from '../components/work/Media';
 import ProcessStack from '../components/work/ProcessStack';
 import ErrorStates from '../components/work/ErrorStates';
+import ShowcaseCaseStudy from '../components/work/ShowcaseCaseStudy';
 import './CaseStudy.css';
 import './CaseStudyEnterprise.css';
 
@@ -38,6 +39,8 @@ export default function CaseStudy({ standalone = false }: { standalone?: boolean
 
   const cs = project.caseStudy;
   const next = projects[(index + 1) % projects.length];
+  // Small, phone-first projects get their own one-off layout
+  if (project.showcase) return <ShowcaseCaseStudy project={project} next={next} standalone={standalone} />;
   const meta = [
     [L.role, cs.role],
     [L.timeline, cs.timeline],
