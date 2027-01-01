@@ -59,16 +59,9 @@ export default function ShowcaseCaseStudy({
   standalone: boolean;
 }) {
   const sc = project.showcase!;
-  const cs = project.caseStudy;
   const related = (project.related ?? [])
     .map((r) => ({ ...r, p: projects.find((x) => x.slug === r.slug) }))
     .filter((r) => r.p && !standalone);
-  const meta = [
-    [L.role, cs.role],
-    [L.team, cs.team],
-    [L.tools, cs.tools],
-    [L.timeline, cs.timeline],
-  ];
 
   return (
     <article className="page sc">
@@ -107,14 +100,7 @@ export default function ShowcaseCaseStudy({
         </Phone>
       </header>
 
-      <dl className="sc-meta">
-        {meta.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      {sc.credits && <p className="sc-credits">{sc.credits}</p>}
 
       {/* ---------- The brief ---------- */}
       <section className="sc-brief" aria-labelledby="sc-brief">
@@ -131,13 +117,14 @@ export default function ShowcaseCaseStudy({
       </section>
 
       {/* ---------- How it works: four phones ---------- */}
+      {sc.steps && (
       <section className="sc-section" aria-labelledby="sc-steps">
         <h2 id="sc-steps" className="sc-heading">
-          {sc.steps.heading}
+          {sc.steps!.heading}
         </h2>
-        {sc.steps.intro && <p className="sc-intro">{sc.steps.intro}</p>}
-        <ol role="list" className="sc-row sc-steps" tabIndex={0} aria-label={sc.steps.heading}>
-          {sc.steps.items.map((st) => (
+        {sc.steps!.intro && <p className="sc-intro">{sc.steps!.intro}</p>}
+        <ol role="list" className="sc-row sc-steps" tabIndex={0} aria-label={sc.steps!.heading}>
+          {sc.steps!.items.map((st) => (
             <li key={st.label} className="sc-step">
               <Phone>
                 <LazyImage {...st.image} />
@@ -148,6 +135,7 @@ export default function ShowcaseCaseStudy({
           ))}
         </ol>
       </section>
+      )}
 
       {/* ---------- The film, beat by beat: a filmstrip ---------- */}
       <section className="sc-section sc-film" aria-labelledby="sc-beats">
@@ -168,17 +156,19 @@ export default function ShowcaseCaseStudy({
       </section>
 
       {/* ---------- Who it's for ---------- */}
+      {sc.audiences && (
       <section className="sc-section sc-split" aria-labelledby="sc-aud">
         <Phone>
-          <LazyImage {...sc.audiences.image} />
+          <LazyImage {...sc.audiences!.image} />
         </Phone>
         <div>
           <h2 id="sc-aud" className="sc-heading">
-            {sc.audiences.heading}
+            {sc.audiences!.heading}
           </h2>
-          <p className="sc-body">{sc.audiences.body}</p>
+          <p className="sc-body">{sc.audiences!.body}</p>
         </div>
       </section>
+      )}
 
       {/* ---------- On the web: browser frames ---------- */}
       {sc.web && (

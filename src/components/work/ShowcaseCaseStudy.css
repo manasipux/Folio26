@@ -386,3 +386,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.sc-credits {
+  margin: calc(-1 * var(--space-5)) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}

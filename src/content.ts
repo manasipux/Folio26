@@ -279,9 +279,11 @@ export type Showcase = {
   /** Screen recording (portrait .mp4) shown in a phone, with a still for before it loads */
   film: { src: string; poster: string; alt: string };
   brief: { label: string; quote: string; source: string; take: string };
-  steps: { heading: string; intro?: string; items: { label: string; body: string; image: Img }[] };
+  /** One small line under the hero, e.g. who made it */
+  credits?: string;
+  steps?: { heading: string; intro?: string; items: { label: string; body: string; image: Img }[] };
   beats: { heading: string; intro?: string; items: { caption: string; image: Img }[] };
-  audiences: { heading: string; body: string; image: Img };
+  audiences?: { heading: string; body: string; image: Img };
   /** Optional: how it looks in a desktop browser */
   web?: { heading: string; body: string; image: Img; film?: Img };
   outcome: { heading: string; body: string };
@@ -867,7 +869,7 @@ const allProjects: Project[] = [
     related: [{ label: 'Also for the Hevy challenge', slug: 'hevy-ai-agent' }],
     showcase: {
       tagline: 'Your whole year in Hevy, as a short film starring a mini you.',
-      chips: ['Phone first, works on the web', 'Built with AI', 'Submitted'],
+      chips: ['Phone and web', 'Built with AI', 'Submitted'],
       liveLabel: 'Try it',
       film: {
         src: '/images/obr-film.mp4',
@@ -875,22 +877,14 @@ const allProjects: Project[] = [
         alt: 'The One Big Rep film on a phone: a cartoon avatar goes from January to December, counts its sets, then tries to bench press a year of lifting stacked as Statues of Liberty, and crashes through the floor.',
       },
       brief: {
-        label: 'The brief',
+        label: 'The brief: Funniest Idea',
         quote:
           'Originality and delight, built on real data. The project must work: a strong entry is something people share with friends and return to.',
         source: 'Hevy challenge, Funniest Idea',
         take:
-          'There was no problem to solve here. My friend, a product manager, and I both log our workouts in Hevy, so we built a funny way to see your progress: from when you started working out to where you are now.',
+          'No problem to solve here. We both log our workouts in Hevy, so we made a silly way to see how far you’ve come, for people who lift, run and stretch.',
       },
-      steps: {
-        heading: 'Four taps to your film',
-        items: [
-          { label: 'Connect', body: 'Connect Hevy, or try it with made-up numbers. It reads workouts, measurements and profile, and changes or stores nothing.', image: { src: '/images/obr-m-landing.webp', alt: 'Landing screen: It’s bigger than you think, with a Connect Hevy button and a link to try it with made-up numbers', width: 585, height: 996 } },
-          { label: 'Make a mini you', body: 'Pick a shape, skin, hair, colour and kit, or hit Surprise me.', image: { src: '/images/obr-m-avatar.webp', alt: 'Avatar builder: a cartoon figure on a stand, with tabs for shape, skin, hair, colour and kit, and a Roll the tape button', width: 585, height: 996 } },
-          { label: 'Roll the tape', body: 'While the film is made, the wait is filled with gym facts.', image: { src: '/images/obr-m-loading.webp', alt: 'Loading screen with a barbell icon and the fact: Treadmills began as prison punishment', width: 585, height: 996 } },
-          { label: 'Watch, then watch the next', body: 'Share your total, then watch your running, cardio and stretching.', image: { src: '/images/obr-m-end.webp', alt: 'End screen: Sam lifted 3.2 Statues of Liberty, with films to watch next for running and cardio, and a Now do mine button', width: 585, height: 996 } },
-        ],
-      },
+      credits: 'Made with a product manager friend, built with AI, for a laugh.',
       beats: {
         heading: 'The film, beat by beat',
         intro: 'About 35 seconds, shown here with the demo’s made-up numbers.',
@@ -906,27 +900,17 @@ const allProjects: Project[] = [
           { caption: 'Aaaanyway. Same time tomorrow?', image: { src: '/images/obr-m-anyway.webp', alt: 'Film: Sam’s 2026, 917,433 kg, with the avatar crushed through the floor', width: 585, height: 996 } },
         ],
       },
-      audiences: {
-        heading: 'Not just for lifters',
-        body: 'We thought about people who lift, run and stretch. After the lifting film, the next ones are waiting: kilometres run, hours of cardio, hours of stretching.',
-        image: { src: '/images/obr-m-end.webp', alt: 'End screen with films to watch next: running 599 km and cardio 53 hours', width: 585, height: 996 },
-      },
-      web: {
-        heading: 'On the web too',
-        body: 'Made for phones first, but it works in a desktop browser just as well.',
-        image: { src: '/images/obr-web-landing.webp', alt: 'One Big Rep in a desktop browser: the landing page with a row of toy-like objects, It’s bigger than you think, and a Connect Hevy button', width: 1280, height: 860 },
-        film: { src: '/images/obr-total.webp', alt: 'One Big Rep film in a desktop browser: the avatar crushed through the floor under a barbell of Statues of Liberty, with the total of 917,433 kg', width: 1280, height: 860 },
-      },
       outcome: {
-        heading: 'Where it is now',
-        body: 'Submitted to the Hevy challenge. [TODO: any response or result you can share]',
+        heading: 'Submitted',
+        body: 'Sent in to the Hevy challenge. It works on phones and on the web, so go make a mini you.',
       },
     },
     caseStudy: {
-      role: '[TODO: your role]',
-      timeline: '[TODO: timeline]',
-      team: 'Me and a product manager friend [TODO: add their name, if they’re happy to be credited]',
-      tools: 'Built with AI [TODO: which AI tools you used]',
+      // Not shown: the showcase layout keeps it light. The credits line above covers it.
+      role: '',
+      timeline: '',
+      team: 'Me and a product manager friend',
+      tools: 'Built with AI',
       overview: '',
       problem: '',
       process: [],
