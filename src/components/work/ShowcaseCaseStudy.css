@@ -33,7 +33,7 @@
   object-position: top;
 }
 .sc-phone--hero {
-  max-width: 19rem;
+  max-width: 24rem;
   justify-self: center;
   rotate: 3deg;
 }
@@ -295,11 +295,14 @@
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1023px) {
+  /* Text and phone stay side by side on tablets */
   .sc-hero {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-6);
   }
   .sc-phone--hero {
-    max-width: 14rem;
+    width: 100%;
+    max-width: 20rem;
   }
   .sc-meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -312,13 +315,6 @@
 @media (max-width: 767px) {
   .sc {
     gap: var(--space-7);
-  }
-  .sc-hero {
-    grid-template-columns: minmax(0, 1fr);
-    text-align: left;
-  }
-  .sc-phone--hero {
-    max-width: 13rem;
   }
   .sc-steps {
     display: flex;
@@ -469,5 +465,17 @@
   }
   .sc-phone--thumb {
     max-width: 6.5rem;
+  }
+}
+
+/* Narrow phones: stack, with the phone centred under the text */
+@media (max-width: 559px) {
+  .sc-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+  .sc-phone--hero {
+    width: 85%;
+    max-width: 20rem;
   }
 }
