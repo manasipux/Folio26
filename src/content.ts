@@ -882,7 +882,7 @@ const allProjects: Project[] = [
           'Originality and delight, built on real data. The project must work: a strong entry is something people share with friends and return to.',
         source: 'Hevy challenge, Funniest Idea',
         take:
-          'No problem to solve here. We both log our workouts in Hevy, so we made a silly way to see how far you’ve come, for people who lift, run and stretch.',
+          'No problem to solve here, but we did want to encourage people. We both log our workouts in Hevy, so we made a silly way to see how far you’ve come, to make the work feel worth it and get you back tomorrow. For people who lift, run and stretch.',
       },
       credits: 'Made with a product manager friend, built with AI, for a laugh.',
       beats: {
