@@ -286,7 +286,7 @@ export type Showcase = {
   audiences?: { heading: string; body: string; image: Img };
   /** Optional: how it looks in a desktop browser */
   web?: { heading: string; body: string; image: Img; film?: Img };
-  outcome?: { heading: string; body: string };
+  outcome?: { heading?: string; body: string };
 };
 
 /** "How I handle errors": principles on the page, examples in a modal. */
@@ -899,6 +899,9 @@ const allProjects: Project[] = [
           { caption: 'uh oh', image: { src: '/images/obr-m-uh-oh.webp', alt: 'Film: uh oh, the bench cracking under the weight', width: 585, height: 996 } },
           { caption: 'Aaaanyway. Same time tomorrow?', image: { src: '/images/obr-m-anyway.webp', alt: 'Film: Sam’s 2026, 917,433 kg, with the avatar crushed through the floor', width: 585, height: 996 } },
         ],
+      },
+      outcome: {
+        body: 'Sent in to the Hevy challenge. It works on phones and on the web, so go make a mini you.',
       },
     },
     caseStudy: {

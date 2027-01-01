@@ -194,11 +194,9 @@ export default function ShowcaseCaseStudy({
 
       {/* ---------- Outcome ---------- */}
       {sc.outcome && (
-      <section className="sc-section sc-outcome" aria-labelledby="sc-outcome">
-        <h2 id="sc-outcome" className="sc-heading">
-          {sc.outcome!.heading}
-        </h2>
-        <p className="sc-body">{sc.outcome!.body}</p>
+      <section className="sc-section sc-outcome" aria-label={sc.outcome.heading ?? 'Try it'}>
+        {sc.outcome.heading && <h2 className="sc-heading">{sc.outcome.heading}</h2>}
+        <p className="sc-body">{sc.outcome.body}</p>
         {project.liveUrl && (
           <a className="sc-btn" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
             {sc.liveLabel} <span aria-hidden="true">↗</span>
