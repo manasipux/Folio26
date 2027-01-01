@@ -240,13 +240,14 @@ export default function ShowcaseCaseStudy({
       )}
 
       {/* ---------- The film, beat by beat: a filmstrip ---------- */}
+      {sc.beats && (
       <section className="sc-section sc-film" aria-labelledby="sc-beats">
         <h2 id="sc-beats" className="sc-heading">
-          {sc.beats.heading}
+          {sc.beats!.heading}
         </h2>
-        {sc.beats.intro && <p className="sc-intro">{sc.beats.intro}</p>}
-        <ol role="list" className="sc-row sc-beats" tabIndex={0} aria-label={sc.beats.heading}>
-          {sc.beats.items.map((b) => (
+        {sc.beats!.intro && <p className="sc-intro">{sc.beats!.intro}</p>}
+        <ol role="list" className="sc-row sc-beats" tabIndex={0} aria-label={sc.beats!.heading}>
+          {sc.beats!.items.map((b) => (
             <li key={b.caption} className="sc-beat">
               <p className={`sc-beat__act${b.act ? '' : ' sc-beat__act--empty'}`} aria-hidden={!b.act}>
                 {b.act ?? '·'}
@@ -259,6 +260,7 @@ export default function ShowcaseCaseStudy({
           ))}
         </ol>
       </section>
+      )}
 
       {/* ---------- Who it's for ---------- */}
       {sc.audiences && (
