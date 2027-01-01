@@ -82,18 +82,6 @@ export default function ShowcaseCaseStudy({
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <div className="sc-hero__actions">
-            {project.liveUrl && (
-              <a className="sc-btn" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                {sc.liveLabel} <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {related.map((r) => (
-              <Link key={r.slug} className="sc-link" to={`/work/${r.slug}`}>
-                {r.label}: {r.p!.title} <span aria-hidden="true">→</span>
-              </Link>
-            ))}
-          </div>
         </div>
         <Phone className="sc-phone--hero">
           <Film {...sc.film} />
@@ -197,11 +185,18 @@ export default function ShowcaseCaseStudy({
       <section className="sc-section sc-outcome" aria-label={sc.outcome.heading ?? 'Try it'}>
         {sc.outcome.heading && <h2 className="sc-heading">{sc.outcome.heading}</h2>}
         <p className="sc-body">{sc.outcome.body}</p>
-        {project.liveUrl && (
-          <a className="sc-btn" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-            {sc.liveLabel} <span aria-hidden="true">↗</span>
-          </a>
-        )}
+        <div className="sc-actions">
+          {project.liveUrl && (
+            <a className="sc-btn" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {sc.liveLabel} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {related.map((r) => (
+            <Link key={r.slug} className="sc-link" to={`/work/${r.slug}`}>
+              {r.label}: {r.p!.title} <span aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </div>
       </section>
       )}
 
