@@ -61,7 +61,10 @@ export default function CaseStudy({ standalone = false }: { standalone?: boolean
             </li>
           ))}
         </ul>
-        <p className="cs__eyebrow">{project.eyebrow}</p>
+        <p className="cs__eyebrow">
+          {project.eyebrow}
+          {project.status === 'in-progress' && <span className="cs__status">{L.inProgress}</span>}
+        </p>
         <h1 className="cs__title">{project.title}</h1>
         <div className="cs__context">
           <p className="cs__context-label">{L.context}</p>
@@ -259,6 +262,24 @@ export default function CaseStudy({ standalone = false }: { standalone?: boolean
           </h2>
           <p>{cs.callout.body}</p>
         </aside>
+      )}
+
+      {cs.log && cs.log.length > 0 && (
+        <section className="cs__section" aria-labelledby="cs-log">
+          <h2 id="cs-log">{L.log}</h2>
+          <ol role="list" className="cs__log">
+            {cs.log.map((entry, i) => (
+              <li key={i} className="cs__log-entry">
+                <p className="cs__log-date">{entry.date}</p>
+                <div className="cs__log-body">
+                  <h3 className="cs__log-title">{entry.title}</h3>
+                  <p>{entry.body}</p>
+                  {entry.image && <LazyImage {...entry.image} className="cs__log-image" />}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
 
       <section className="cs__section cs__outcome" aria-labelledby="cs-outcome">

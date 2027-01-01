@@ -221,6 +221,8 @@ export type Project = {
   peek?: Img;
   /** Hidden projects stay in this file but don't show on the site. */
   hidden?: boolean;
+  /** 'in-progress' shows a badge on the case study: for work you're still building. */
+  status?: 'in-progress';
   caseStudy: {
     role: string;
     timeline: string;
@@ -246,6 +248,11 @@ export type Project = {
     errors?: ErrorStateSet;
     /** Inline persona: the first match of `trigger` in the problem text opens a card. */
     persona?: { trigger: string } & Persona;
+    /**
+     * Build log for work in progress: one entry per thing you build or learn.
+     * Add new entries at the TOP (newest first). `date` is free text, e.g. 'Jan 2027'.
+     */
+    log?: { date: string; title: string; body: string; image?: Img }[];
     /** Two short step lists under the problem: the old workflow and the new one */
     beforeAfter?: { before: { label: string; steps: string[] }; after: { label: string; steps: string[] } };
   };
@@ -783,6 +790,37 @@ const allProjects: Project[] = [
     },
   },
   {
+    // Hidden until there's real content: remove `hidden: true` to put it on the site.
+    // Fill in the TODOs as you build; add a `log` entry for each thing you make.
+    slug: 'hevy-challenge',
+    hidden: true,
+    status: 'in-progress',
+    eyebrow: 'Hevy challenge',
+    title: '[TODO: project title]',
+    summary: '[TODO: one-line summary of what you are building for the Hevy challenge]',
+    tags: ['UX Design'],
+    size: 'medium',
+    cover: placeholderCover('the Hevy challenge', 'ux'),
+    caseStudy: {
+      role: '[TODO: your role]',
+      timeline: '[TODO: timeline, e.g. Jan 2027 – ongoing]',
+      team: '[TODO: solo, or who you worked with]',
+      tools: '[TODO: tools]',
+      overview: '[TODO: what the Hevy challenge is and what you set out to build]',
+      problem: '[TODO: the problem or brief you chose]',
+      process: templateProcess,
+      log: [
+        {
+          date: '[TODO: date]',
+          title: '[TODO: first thing you built]',
+          body: '[TODO: what it is, why you built it, what you learned]',
+        },
+      ],
+      outcome: '[TODO: add outcome once the challenge wraps up]',
+      images: [],
+    },
+  },
+  {
     slug: 'epfo-portal-redesign',
     hidden: true,
     eyebrow: 'High-impact UX',
@@ -996,6 +1034,8 @@ export const caseStudyLabels = {
   decisions: 'Key decisions',
   why: 'Why',
   spotlights: 'The experience',
+  log: 'Build log',
+  inProgress: 'In progress',
   next: 'Next project',
 };
 

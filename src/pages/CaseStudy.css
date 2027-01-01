@@ -494,3 +494,63 @@
     animation: none;
   }
 }
+
+/* ---------- Work in progress ---------- */
+.cs__status {
+  display: inline-block;
+  margin-left: var(--space-3);
+  padding: 0.15rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+}
+
+/* Build log: dated entries, newest first */
+.cs__log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.cs__log-entry {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--c-hairline);
+}
+
+.cs__log-date {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-accent);
+}
+
+.cs__log-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-lg);
+}
+
+.cs__log-body p {
+  margin: 0;
+  color: var(--c-ink-muted);
+}
+
+.cs__log-image {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 767px) {
+  .cs__log-entry {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
