@@ -493,8 +493,12 @@
   height: clamp(12rem, 26vw, 20rem);
 }
 .sc-cycle__thing {
-  position: relative;
+  /* Absolutely placed so max-height is measured against the stage: tall
+     objects (the statue, the tower) shrink to fit instead of spilling out */
+  position: absolute;
+  inset: 0;
   z-index: 1;
+  margin: auto auto 0;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
