@@ -284,7 +284,14 @@ export type Showcase = {
   /** Quick facts under the hero for skimmers: my part, tools, time… */
   facts?: { label: string; value: string }[];
   steps?: { heading: string; intro?: string; items: { label: string; body: string; image: Img }[] };
-  beats: { heading: string; intro?: string; items: { caption: string; image: Img }[] };
+  /** How each part of the brief became a design decision */
+  decisions?: {
+    heading: string;
+    intro?: string;
+    items: { brief: string; title: string; body: string; image: Img }[];
+  };
+  /** `act` labels where a new part of the story starts */
+  beats: { heading: string; intro?: string; items: { act?: string; caption: string; image: Img }[] };
   audiences?: { heading: string; body: string; image: Img };
   /** Optional: how it looks in a desktop browser */
   web?: { heading: string; body: string; image: Img; film?: Img };
@@ -892,18 +899,30 @@ const allProjects: Project[] = [
         { label: 'Time', value: 'A weekend, idea to submission' },
         { label: 'Team', value: 'Me and a product manager friend' },
       ],
+      decisions: {
+        heading: 'From brief to design decisions',
+        intro: 'Each line of the brief became something you can see in the product.',
+        items: [
+          { brief: 'Built on real data', title: 'Real numbers, exaggerated drawings', body: 'Your workouts and measurements come from the Hevy API. The avatar’s change is exaggerated for laughs, but every number is yours, and the film says so: “Change exaggerated. Numbers not.”', image: { src: '/images/obr-m-december.webp', alt: 'Film: You in December, the avatar with bigger arms and real measurement labels, and the note: Change exaggerated. Numbers not.', width: 585, height: 996 } },
+          { brief: 'Delight', title: 'Make big numbers feel big', body: 'Nobody can picture 917,433 kg. Three Statues of Liberty on one bar, you can. A whole year of lifting becomes one absurd rep.', image: { src: '/images/obr-m-statues.webp', alt: 'Film: 917,433 kg on a yellow background, equal to 3.2 Statues of Liberty, with confetti', width: 585, height: 996 } },
+          { brief: 'Originality', title: 'Starring a mini you', body: 'It’s your year, so the star looks like you. Pick a shape, skin, hair, colour and kit, or hit Surprise me.', image: { src: '/images/obr-m-avatar.webp', alt: 'Avatar builder: a cartoon figure with tabs for shape, skin, hair, colour and kit, and a Roll the tape button', width: 585, height: 996 } },
+          { brief: 'Share with friends', title: 'An ending made to share', body: 'It ends on one line worth sending, “Sam lifted 3.2 Statues of Liberty”, and a Now do mine button, so whoever gets it can make their own.', image: { src: '/images/obr-m-end.webp', alt: 'End screen: Sam lifted 3.2 Statues of Liberty, with films to watch next and a Now do mine button', width: 585, height: 996 } },
+          { brief: 'Return to', title: 'A reason to come back', body: 'The last line is “Same time tomorrow?”, and films for running, cardio and stretching are waiting, so it isn’t only for lifters.', image: { src: '/images/obr-m-anyway.webp', alt: 'Film: Sam’s 2026, 917,433 kg, the avatar crushed through the floor. Aaaanyway. Same time tomorrow?', width: 585, height: 996 } },
+          { brief: 'Must work', title: 'Nobody gets stuck', body: 'No Hevy account? Try it with made-up numbers. It says up front that it only reads your data and stores nothing.', image: { src: '/images/obr-m-landing.webp', alt: 'Landing screen: Connect Hevy, a privacy note, and a link to try it with made-up numbers', width: 585, height: 996 } },
+        ],
+      },
       beats: {
         heading: 'The film, beat by beat',
-        intro: 'About 35 seconds, shown here with the demo’s made-up numbers.',
+        intro: 'Told like a joke: set-up, build-up, struggle, payoff, punchline. About 35 seconds, shown here with the demo’s made-up numbers.',
         items: [
-          { caption: 'This is you, in January.', image: { src: '/images/obr-m-january.webp', alt: 'Film: You in January, the avatar standing on a gym floor', width: 585, height: 996 } },
+          { act: 'Set-up', caption: 'This is you, in January.', image: { src: '/images/obr-m-january.webp', alt: 'Film: You in January, the avatar standing on a gym floor', width: 585, height: 996 } },
           { caption: 'And this is you now!', image: { src: '/images/obr-m-december.webp', alt: 'Film: You in December, with arm, chest, waist and thigh measurements. Change exaggerated. Numbers not.', width: 585, height: 996 } },
-          { caption: 'You went to the gym. Repeatedly.', image: { src: '/images/obr-m-sets.webp', alt: 'Film: 2,440 sets, the avatar lifting dumbbells', width: 585, height: 996 } },
+          { act: 'Build-up', caption: 'You went to the gym. Repeatedly.', image: { src: '/images/obr-m-sets.webp', alt: 'Film: 2,440 sets, the avatar lifting dumbbells', width: 585, height: 996 } },
           { caption: 'Now. All of it, on one bar?', image: { src: '/images/obr-m-bar.webp', alt: 'Film: Your whole 2026 on one bar, the avatar in front of a loaded barbell', width: 585, height: 996 } },
-          { caption: 'It… was… not easy.', image: { src: '/images/obr-m-not-easy.webp', alt: 'Film: the avatar standing under the bar, looking worried', width: 585, height: 996 } },
+          { act: 'Struggle', caption: 'It… was… not easy.', image: { src: '/images/obr-m-not-easy.webp', alt: 'Film: the avatar standing under the bar, looking worried', width: 585, height: 996 } },
           { caption: 'No spotter? No problem.', image: { src: '/images/obr-m-attempt.webp', alt: 'Film: Attempt 2, the avatar on a bench under a barbell of Statues of Liberty', width: 585, height: 996 } },
-          { caption: 'That is over three Statues of Liberty.', image: { src: '/images/obr-m-statues.webp', alt: 'Film: 917,433 kg on a yellow background with confetti', width: 585, height: 996 } },
-          { caption: 'uh oh', image: { src: '/images/obr-m-uh-oh.webp', alt: 'Film: uh oh, the bench cracking under the weight', width: 585, height: 996 } },
+          { act: 'Payoff', caption: 'That is over three Statues of Liberty.', image: { src: '/images/obr-m-statues.webp', alt: 'Film: 917,433 kg on a yellow background with confetti', width: 585, height: 996 } },
+          { act: 'Punchline', caption: 'uh oh', image: { src: '/images/obr-m-uh-oh.webp', alt: 'Film: uh oh, the bench cracking under the weight', width: 585, height: 996 } },
           { caption: 'Aaaanyway. Same time tomorrow?', image: { src: '/images/obr-m-anyway.webp', alt: 'Film: Sam’s 2026, 917,433 kg, with the avatar crushed through the floor', width: 585, height: 996 } },
         ],
       },

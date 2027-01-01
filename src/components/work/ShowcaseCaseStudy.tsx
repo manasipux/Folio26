@@ -142,6 +142,30 @@ export default function ShowcaseCaseStudy({
       </section>
       )}
 
+      {/* ---------- Brief -> decisions ---------- */}
+      {sc.decisions && (
+        <section className="sc-section" aria-labelledby="sc-decisions">
+          <h2 id="sc-decisions" className="sc-heading">
+            {sc.decisions.heading}
+          </h2>
+          {sc.decisions.intro && <p className="sc-intro">{sc.decisions.intro}</p>}
+          <ol role="list" className="sc-decisions">
+            {sc.decisions.items.map((d) => (
+              <li key={d.title} className="sc-decision">
+                <Phone className="sc-phone--thumb">
+                  <LazyImage {...d.image} />
+                </Phone>
+                <div>
+                  <p className="sc-decision__brief">{d.brief}</p>
+                  <h3>{d.title}</h3>
+                  <p>{d.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {/* ---------- The film, beat by beat: a filmstrip ---------- */}
       <section className="sc-section sc-film" aria-labelledby="sc-beats">
         <h2 id="sc-beats" className="sc-heading">
@@ -151,6 +175,9 @@ export default function ShowcaseCaseStudy({
         <ol role="list" className="sc-row sc-beats" tabIndex={0} aria-label={sc.beats.heading}>
           {sc.beats.items.map((b) => (
             <li key={b.caption} className="sc-beat">
+              <p className={`sc-beat__act${b.act ? '' : ' sc-beat__act--empty'}`} aria-hidden={!b.act}>
+                {b.act ?? '·'}
+              </p>
               <Phone className="sc-phone--small">
                 <LazyImage {...b.image} />
               </Phone>

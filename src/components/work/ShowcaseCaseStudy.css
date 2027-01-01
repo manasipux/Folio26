@@ -399,3 +399,75 @@
   align-items: center;
   gap: var(--space-4) var(--space-5);
 }
+
+/* ---------- Brief -> decisions ---------- */
+.sc-decisions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-7);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-decision {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+}
+.sc-phone--thumb {
+  max-width: 8.5rem;
+  padding: 5px;
+  border-radius: 24px;
+  box-shadow: 0 14px 28px -16px rgb(10 30 60 / 0.45);
+}
+.sc-phone--thumb .sc-phone__screen {
+  border-radius: 19px;
+}
+.sc-decision__brief {
+  display: inline-block;
+  margin: 0 0 var(--space-2);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--sc-blue-soft);
+  color: var(--sc-blue);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.sc-decision h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-md);
+}
+.sc-decision p:last-child {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+
+/* Story-arc labels above the film frames */
+.sc-beat__act {
+  margin: 0;
+  justify-self: start;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sc-blue);
+}
+.sc-beat__act--empty {
+  visibility: hidden;
+}
+
+@media (max-width: 1023px) {
+  .sc-decisions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .sc-decision {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+  .sc-phone--thumb {
+    max-width: 6.5rem;
+  }
+}
