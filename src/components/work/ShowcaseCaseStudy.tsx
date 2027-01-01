@@ -93,6 +93,12 @@ export default function ShowcaseCaseStudy({
         <Phone className="sc-phone--hero">
           <Film {...sc.film} />
         </Phone>
+        {/* The product's own line-up of things your year might weigh as much as */}
+        <div
+          className="sc-things"
+          aria-hidden="true"
+          style={{ backgroundImage: `url(${withBase('/images/obr-things.webp')})` }}
+        />
       </header>
 
       {sc.credits && <p className="sc-credits">{sc.credits}</p>}

@@ -479,3 +479,30 @@
     max-width: 20rem;
   }
 }
+
+/* ---------- The product's line-up of objects, drifting along the bottom of the hero ---------- */
+.sc-things {
+  --h: 7rem;
+  grid-column: 1 / -1;
+  height: var(--h);
+  margin: calc(-1 * var(--space-4)) calc(-1 * clamp(2rem, 5vw, 4.5rem)) calc(-1 * clamp(1rem, 2.5vw, 2rem));
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  /* one tile of the sprite is 11.954 × its height wide */
+  animation: sc-drift 60s linear infinite;
+}
+@keyframes sc-drift {
+  to {
+    background-position-x: calc(var(--h) * -11.954);
+  }
+}
+@media (max-width: 767px) {
+  .sc-things {
+    --h: 5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-things {
+    animation: none;
+  }
+}
