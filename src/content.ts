@@ -281,6 +281,8 @@ export type Showcase = {
   brief: { label: string; quote: string; source: string; take: string };
   /** One small line under the hero, e.g. who made it */
   credits?: string;
+  /** Quick facts under the hero for skimmers: my part, tools, time… */
+  facts?: { label: string; value: string }[];
   steps?: { heading: string; intro?: string; items: { label: string; body: string; image: Img }[] };
   beats: { heading: string; intro?: string; items: { caption: string; image: Img }[] };
   audiences?: { heading: string; body: string; image: Img };
@@ -862,14 +864,14 @@ const allProjects: Project[] = [
     title: 'One Big Rep',
     summary:
       'Your whole year in Hevy, as a short film starring a mini you: every kilo you lifted, added up and scaled to something absurd.',
-    tags: ['Mobile and web', 'Built with AI'],
+    tags: ['Built with AI', 'Mobile and web'],
     size: 'small',
     cover: { src: '/images/obr-total.webp', alt: 'One Big Rep: a cartoon avatar has pushed a barbell loaded with Statues of Liberty through the floor, under the total of 917,433 kg', width: 1280, height: 860 },
     liveUrl: 'https://one-big-rep-production.up.railway.app/',
     related: [{ label: 'Also for the Hevy challenge', slug: 'hevy-ai-agent' }],
     showcase: {
       tagline: 'Your whole year in Hevy, as a short film starring a mini you.',
-      chips: ['Phone and web', 'Built with AI'],
+      chips: ['Built in a weekend', 'Built with Claude', 'Phone and web'],
       liveLabel: 'Try it',
       film: {
         src: '/images/obr-film.mp4',
@@ -884,7 +886,12 @@ const allProjects: Project[] = [
         take:
           'No problem to solve here, but we did want to encourage people. We both log our workouts in Hevy, so we made a silly way to see how far you’ve come, to make the work feel worth it and get you back tomorrow. For people who lift, run and stretch.',
       },
-      credits: 'Made with a product manager friend, built with AI, for a laugh.',
+      facts: [
+        { label: 'My part', value: 'Concept and jokes, flow and UX, visual design, and building it' },
+        { label: 'Built with', value: 'Claude, writing the code from my designs and direction' },
+        { label: 'Time', value: 'A weekend, idea to submission' },
+        { label: 'Team', value: 'Me and a product manager friend' },
+      ],
       beats: {
         heading: 'The film, beat by beat',
         intro: 'About 35 seconds, shown here with the demo’s made-up numbers.',
@@ -901,15 +908,15 @@ const allProjects: Project[] = [
         ],
       },
       outcome: {
-        body: 'Sent in to the Hevy challenge. It works on phones and on the web, so go make a mini you.',
+        body: 'Submitted to the Hevy challenge. The one friend I’ve shown it to so far loved it and found it really funny. It works on phones and on the web, so go make a mini you.',
       },
     },
     caseStudy: {
-      // Not shown: the showcase layout keeps it light. The credits line above covers it.
-      role: '',
-      timeline: '',
+      // Not shown: the showcase layout uses `facts` above instead.
+      role: 'Concept, UX, visual design and build',
+      timeline: 'A weekend',
       team: 'Me and a product manager friend',
-      tools: 'Built with AI',
+      tools: 'Claude',
       overview: '',
       problem: '',
       process: [],

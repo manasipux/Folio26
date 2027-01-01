@@ -96,6 +96,16 @@ export default function ShowcaseCaseStudy({
       </header>
 
       {sc.credits && <p className="sc-credits">{sc.credits}</p>}
+      {sc.facts && (
+        <dl className="sc-meta">
+          {sc.facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
       {/* ---------- The brief ---------- */}
       <section className="sc-brief" aria-labelledby="sc-brief">
