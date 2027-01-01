@@ -609,3 +609,15 @@
   line-height: 1;
   white-space: nowrap;
 }
+
+/* ---------- Demo video ---------- */
+.sc-phone--video {
+  max-width: 17rem;
+}
+.sc-phone--video .sc-phone__screen {
+  aspect-ratio: 576 / 1024;
+  background: #000;
+}
+.sc-phone--video video {
+  object-fit: contain;
+}

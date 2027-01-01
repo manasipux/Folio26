@@ -286,6 +286,8 @@ export type Showcase = {
   /** Quick facts under the hero for skimmers: my part, tools, time… */
   facts?: { label: string; value: string }[];
   steps?: { heading: string; intro?: string; items: { label: string; body: string; image: Img }[] };
+  /** A screen recording of the whole flow, played in a phone frame with sound */
+  demo?: { heading: string; body: string; src: string; poster: string; label: string };
   /** How each part of the brief became a design decision */
   decisions?: {
     heading: string;
@@ -912,6 +914,13 @@ const allProjects: Project[] = [
         { label: 'Time', value: 'A weekend, idea to submission' },
         { label: 'Team', value: 'Me and a product manager friend' },
       ],
+      demo: {
+        heading: 'The demo',
+        body: 'The whole flow in 40 seconds, with sound: connect, make a mini you, then watch your year get lifted in one rep.',
+        src: '/images/obr-demo.mp4',
+        poster: '/images/obr-demo-poster.webp',
+        label: 'One Big Rep demo: the landing page, building an avatar, the film lifting a year of training in one rep, and the end screen.',
+      },
       decisions: {
         heading: 'From brief to design decisions',
         intro: 'Each line of the brief became something you can see in the product.',

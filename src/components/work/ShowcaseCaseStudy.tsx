@@ -193,6 +193,28 @@ export default function ShowcaseCaseStudy({
       </section>
       )}
 
+      {/* ---------- Demo video in a phone ---------- */}
+      {sc.demo && (
+        <section className="sc-section sc-split sc-demo" aria-labelledby="sc-demo">
+          <Phone className="sc-phone--video">
+            <video
+              src={withBase(sc.demo.src)}
+              poster={withBase(sc.demo.poster)}
+              aria-label={sc.demo.label}
+              controls
+              playsInline
+              preload="none"
+            />
+          </Phone>
+          <div>
+            <h2 id="sc-demo" className="sc-heading">
+              {sc.demo.heading}
+            </h2>
+            <p className="sc-body">{sc.demo.body}</p>
+          </div>
+        </section>
+      )}
+
       {/* ---------- Brief -> decisions ---------- */}
       {sc.decisions && (
         <section className="sc-section" aria-labelledby="sc-decisions">
