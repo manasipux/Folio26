@@ -799,10 +799,11 @@ const allProjects: Project[] = [
     hidden: true,
     eyebrow: 'Hevy challenge',
     title: 'One Big Rep',
-    summary: 'A funny data visualisation for the Hevy challenge. [TODO: one line on what it shows]',
-    tags: ['Data visualisation'],
+    summary:
+      'Your whole year in Hevy, as a short film starring a mini you: every kilo you lifted, added up and scaled to something absurd.',
+    tags: ['Data visualisation', 'Product design'],
     size: 'small',
-    cover: placeholderCover('One Big Rep', 'ux'),
+    cover: { src: '/images/obr-total.webp', alt: 'One Big Rep: a cartoon avatar has pushed a barbell loaded with Statues of Liberty through the floor, under the total of 917,433 kg', width: 1280, height: 860 },
     liveUrl: 'https://one-big-rep-production.up.railway.app/',
     related: [{ label: 'Also for the Hevy challenge', slug: 'hevy-ai-agent' }],
     caseStudy: {
@@ -811,8 +812,44 @@ const allProjects: Project[] = [
       team: 'Me and a product manager friend [TODO: add their name, if they’re happy to be credited]',
       tools: '[TODO: tools]',
       overview:
-        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. One Big Rep was our first submission. [TODO: what it shows, in a sentence or two]',
-      problem: '[TODO: the idea behind it: what’s funny about it, and why we made it]',
+        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. One Big Rep was our first: it connects to your Hevy account and turns your year of workouts into a short, funny film starring a mini avatar of you.',
+      problem: '[TODO: the idea behind it: what you wanted people to feel, and why a film instead of charts]',
+      spotlights: [
+        {
+          label: 'How it works',
+          title: 'From your Hevy account to a film in four steps',
+          points: [
+            'Connect Hevy, or try it with made-up numbers. It reads workouts, measurements and profile, and changes or stores nothing.',
+            'Build your mini you: shape, skin, hair, colour and kit, or hit Surprise me.',
+            'Roll the tape. While the film renders, the wait is filled with gym facts.',
+            'Watch the film, then pick the next one: running, cardio or stretching.',
+          ],
+          image: { src: '/images/obr-landing.webp', alt: 'One Big Rep landing page: It’s bigger than you think, with a Connect Hevy button', width: 1280, height: 860 },
+          slides: [
+            { label: 'Connect', image: { src: '/images/obr-landing.webp', alt: 'Landing page with the line It’s bigger than you think and a Connect Hevy button, under a row of toy-like objects', width: 1280, height: 860 } },
+            { label: 'Build your avatar', image: { src: '/images/obr-avatar.webp', alt: 'Avatar builder: a cartoon figure on a stand, with tabs for shape, skin, hair, colour and kit, and a Roll the tape button', width: 1280, height: 860 } },
+            { label: 'While it renders', image: { src: '/images/obr-loading.webp', alt: 'Loading screen showing a gym fact while the film is made', width: 1280, height: 860 } },
+            { label: 'Watch next', image: { src: '/images/obr-end.webp', alt: 'End screen: Sam lifted 3.2 Statues of Liberty, with films to watch next for running, cardio and stretching', width: 1280, height: 860 } },
+          ],
+        },
+        {
+          label: 'The film',
+          title: 'A year of numbers, played for laughs',
+          points: [
+            'Body measurements, with the change exaggerated and the numbers kept true.',
+            'Your most-repeated lift, counted out.',
+            'Your total weight for the year, turned into landmarks the avatar has to lift.',
+            'Shown here with the demo’s made-up numbers.',
+          ],
+          image: { src: '/images/obr-total.webp', alt: 'Film frame: the avatar has crashed through the floor under a barbell of Statues of Liberty', width: 1280, height: 860 },
+          slides: [
+            { label: 'You in December', image: { src: '/images/obr-measurements.webp', alt: 'Film frame: the avatar with labels for arm, chest, waist and thigh measurements. Caption: Change exaggerated. Numbers not.', width: 1280, height: 860 } },
+            { label: 'Top lift', image: { src: '/images/obr-top-lift.webp', alt: 'Film frame: 122 times Bench Press (Barbell), above the avatar holding a bar', width: 1280, height: 860 } },
+            { label: 'The big rep', image: { src: '/images/obr-lift.webp', alt: 'Film frame: the avatar straining on a bench under a barbell loaded with Statues of Liberty', width: 1280, height: 860 } },
+            { label: 'The total', image: { src: '/images/obr-total.webp', alt: 'Film frame: Sam’s 2026, 917,433 kg, 3.2 Statues of Liberty, with the avatar crushed through the floor', width: 1280, height: 860 } },
+          ],
+        },
+      ],
       process: templateProcess,
       outcome: 'Submitted to the Hevy challenge. [TODO: any response or result you can share]',
       images: [],
