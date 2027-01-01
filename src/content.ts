@@ -888,7 +888,7 @@ const allProjects: Project[] = [
       },
       facts: [
         { label: 'My part', value: 'Concept and jokes, flow and UX, visual design, and building it' },
-        { label: 'Built with', value: 'Claude, writing the code from my designs and direction' },
+        { label: 'How it’s built', value: 'Claude wrote the code from my designs and direction. It pulls your workouts, measurements and profile from the Hevy API' },
         { label: 'Time', value: 'A weekend, idea to submission' },
         { label: 'Team', value: 'Me and a product manager friend' },
       ],
