@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
+import { Link, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { about, home, projects, resume, site } from "../content";
 import { withBase } from "../components/common/LazyImage";
 import ProjectCard from "../components/work/ProjectCard";
@@ -23,7 +23,8 @@ import "./Home.css";
 export default function Home() {
   usePageTitle();
   const ed = home.editorial;
-  const featured = projects;
+  const featured = projects.filter((p) => !p.sideQuest);
+  const sideQuests = projects.filter((p) => p.sideQuest);
   // Headline: one of three versions, each with a small quirk (see content.ts).
   // Preview builds (VITE_HERO_SWITCH=1) get a switch to compare them.
   const [variant, setVariant] = useState(ed.heroVariant);
@@ -257,6 +258,39 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {sideQuests.length > 0 && (
+        <section id="side-quests" className="home__section" aria-labelledby="home-quests">
+          <div className="home__section-head">
+            <h2 id="home-quests">{ed.sideQuestsHeading}</h2>
+          </div>
+          <p className="quests__intro">{ed.sideQuestsIntro}</p>
+          <ul role="list" className="quests">
+            {sideQuests.map((q) => (
+              <li key={q.slug}>
+                <Link to={`/work/${q.slug}`} className="quest">
+                  <span className="quest__text">
+                    <span className="quest__label">{q.sideQuest!.label}</span>
+                    <span className="quest__title">{q.title}</span>
+                    <span className="quest__summary">{q.summary}</span>
+                    <span className="quest__go">
+                      Have a look <span aria-hidden="true">→</span>
+                    </span>
+                  </span>
+                  <img
+                    className="quest__pic"
+                    src={withBase(q.sideQuest!.image.src)}
+                    alt={q.sideQuest!.image.alt}
+                    width={q.sideQuest!.image.width}
+                    height={q.sideQuest!.image.height}
+                    loading="lazy"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

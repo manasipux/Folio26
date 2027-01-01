@@ -642,3 +642,97 @@
     flex-direction: column-reverse;
   }
 }
+
+/* ---------- Side quests: small things made for fun, under Work ---------- */
+.quests__intro {
+  margin: calc(-1 * var(--space-3)) 0 0;
+  max-width: 48ch;
+  color: var(--c-ink-muted);
+}
+.quests {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9.5rem;
+  align-items: center;
+  gap: var(--space-5);
+  height: 100%;
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(60% 80% at 85% 40%, rgb(255 255 255 / 0.2), transparent 70%),
+    #0066d6; /* One Big Rep's blue; white text on it: 5.3:1 */
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-out);
+}
+.quest:hover {
+  transform: translateY(-3px) rotate(-0.6deg);
+}
+.quest:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 4px;
+}
+.quest__text {
+  display: grid;
+  gap: var(--space-2);
+}
+.quest__label {
+  justify-self: start;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.18);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.quest__title {
+  font-size: var(--fs-h3, 1.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.quest__summary {
+  font-size: var(--fs-sm);
+  opacity: 0.92;
+}
+.quest__go {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.quest__pic {
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 12px 10px rgb(0 20 60 / 0.3));
+}
+/* The elephant gives a little trumpet when you hover */
+.quest:hover .quest__pic {
+  animation: quest-wiggle 0.9s var(--ease-out);
+}
+@keyframes quest-wiggle {
+  20% { transform: rotate(3deg) scaleY(0.95); }
+  45% { transform: rotate(-10deg); }
+  75% { transform: rotate(2deg) scaleY(0.97); }
+}
+@media (max-width: 559px) {
+  .quest {
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    padding: var(--space-5);
+    gap: var(--space-4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quest,
+  .quest:hover {
+    transform: none;
+  }
+  .quest:hover .quest__pic {
+    animation: none;
+  }
+}

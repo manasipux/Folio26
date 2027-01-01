@@ -88,6 +88,9 @@ export const home = {
     introRestNew:
       'where simplicity isn’t about cutting features. It’s about meeting every requirement without making people work harder for it.',
     workHeading: 'Work',
+    /** A smaller row under Work for things made for fun (projects with `sideQuest`) */
+    sideQuestsHeading: 'Side quests',
+    sideQuestsIntro: 'Small, silly things I make for fun, away from enterprise software.',
     allWork: 'All work',
     aboutHeading: 'About',
     aboutBody:
@@ -225,6 +228,11 @@ export type Project = {
   status?: 'in-progress';
   /** Link to the live project, shown near the top of the case study. */
   liveUrl?: string;
+  /**
+   * Made for fun: shown in the home page's Side quests row instead of Work,
+   * as a small card with a cut-out picture and a label like 'Weekend project'.
+   */
+  sideQuest?: { label: string; image: Img };
   /** Links to sibling case studies, e.g. other submissions to the same challenge. Hidden ones are skipped. */
   related?: { label: string; slug: string }[];
   /**
@@ -878,6 +886,10 @@ const allProjects: Project[] = [
     tags: ['Built with AI', 'Mobile and web'],
     size: 'small',
     cover: { src: '/images/obr-total.webp', alt: 'One Big Rep: a cartoon avatar has pushed a barbell loaded with Statues of Liberty through the floor, under the total of 917,433 kg', width: 1280, height: 860 },
+    sideQuest: {
+      label: 'Weekend project',
+      image: { src: '/images/obr-thing-elephant.webp', alt: '', width: 410, height: 370 },
+    },
     liveUrl: 'https://one-big-rep-production.up.railway.app/',
     related: [{ label: 'Also for the Hevy challenge', slug: 'hevy-ai-agent' }],
     showcase: {
