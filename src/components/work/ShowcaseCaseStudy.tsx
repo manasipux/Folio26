@@ -180,6 +180,28 @@ export default function ShowcaseCaseStudy({
         </div>
       </section>
 
+      {/* ---------- On the web: browser frames ---------- */}
+      {sc.web && (
+        <section className="sc-section" aria-labelledby="sc-web">
+          <h2 id="sc-web" className="sc-heading">
+            {sc.web.heading}
+          </h2>
+          <p className="sc-body">{sc.web.body}</p>
+          <div className="sc-web">
+            {[sc.web.image, sc.web.film].filter(Boolean).map((img) => (
+              <div key={img!.src} className="sc-browser">
+                <div className="sc-browser__bar" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <LazyImage {...img!} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ---------- Outcome ---------- */}
       <section className="sc-section sc-outcome" aria-labelledby="sc-outcome">
         <h2 id="sc-outcome" className="sc-heading">

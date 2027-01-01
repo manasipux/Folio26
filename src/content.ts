@@ -282,6 +282,8 @@ export type Showcase = {
   steps: { heading: string; intro?: string; items: { label: string; body: string; image: Img }[] };
   beats: { heading: string; intro?: string; items: { caption: string; image: Img }[] };
   audiences: { heading: string; body: string; image: Img };
+  /** Optional: how it looks in a desktop browser */
+  web?: { heading: string; body: string; image: Img; film?: Img };
   outcome: { heading: string; body: string };
 };
 
@@ -858,15 +860,15 @@ const allProjects: Project[] = [
     title: 'One Big Rep',
     summary:
       'Your whole year in Hevy, as a short film starring a mini you: every kilo you lifted, added up and scaled to something absurd.',
-    tags: ['Mobile web', 'Built with AI'],
+    tags: ['Mobile and web', 'Built with AI'],
     size: 'small',
     cover: { src: '/images/obr-total.webp', alt: 'One Big Rep: a cartoon avatar has pushed a barbell loaded with Statues of Liberty through the floor, under the total of 917,433 kg', width: 1280, height: 860 },
     liveUrl: 'https://one-big-rep-production.up.railway.app/',
     related: [{ label: 'Also for the Hevy challenge', slug: 'hevy-ai-agent' }],
     showcase: {
       tagline: 'Your whole year in Hevy, as a short film starring a mini you.',
-      chips: ['Made for phones', 'Built with AI', 'Submitted'],
-      liveLabel: 'Try it on your phone',
+      chips: ['Phone first, works on the web', 'Built with AI', 'Submitted'],
+      liveLabel: 'Try it',
       film: {
         src: '/images/obr-film.mp4',
         poster: '/images/obr-film-poster.webp',
@@ -908,6 +910,12 @@ const allProjects: Project[] = [
         heading: 'Not just for lifters',
         body: 'We thought about people who lift, run and stretch. After the lifting film, the next ones are waiting: kilometres run, hours of cardio, hours of stretching.',
         image: { src: '/images/obr-m-end.webp', alt: 'End screen with films to watch next: running 599 km and cardio 53 hours', width: 585, height: 996 },
+      },
+      web: {
+        heading: 'On the web too',
+        body: 'Made for phones first, but it works in a desktop browser just as well.',
+        image: { src: '/images/obr-web-landing.webp', alt: 'One Big Rep in a desktop browser: the landing page with a row of toy-like objects, It’s bigger than you think, and a Connect Hevy button', width: 1280, height: 860 },
+        film: { src: '/images/obr-total.webp', alt: 'One Big Rep film in a desktop browser: the avatar crushed through the floor under a barbell of Statues of Liberty, with the total of 917,433 kg', width: 1280, height: 860 },
       },
       outcome: {
         heading: 'Where it is now',

@@ -348,3 +348,41 @@
     transition: none;
   }
 }
+
+/* ---------- Desktop browser frames ---------- */
+.sc-web {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-3);
+}
+.sc-browser {
+  overflow: hidden;
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 20px 40px -22px rgb(10 30 60 / 0.35);
+}
+.sc-browser__bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--c-hairline);
+  background: #f3f5f8;
+}
+.sc-browser__bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d5dae1;
+}
+.sc-browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 767px) {
+  .sc-web {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
