@@ -804,9 +804,10 @@ const allProjects: Project[] = [
     caseStudy: {
       role: '[TODO: your role]',
       timeline: '[TODO: timeline, e.g. Jan 2027 – ongoing]',
-      team: '[TODO: solo, or who you worked with]',
+      team: 'Me and a product manager friend [TODO: add their name, if they’re happy to be credited]',
       tools: '[TODO: tools]',
-      overview: '[TODO: what the Hevy challenge is and what you set out to build]',
+      overview:
+        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. [TODO: what the challenge asks for, and what we set out to build]',
       problem: '[TODO: the problem or brief you chose]',
       process: templateProcess,
       log: [
