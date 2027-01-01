@@ -82,6 +82,13 @@ export default function ShowcaseCaseStudy({
               <li key={c}>{c}</li>
             ))}
           </ul>
+          {project.liveUrl && (
+            <div className="sc-hero__actions">
+              <a className="sc-btn" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                {sc.liveLabel} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
         </div>
         <Phone className="sc-phone--hero">
           <Film {...sc.film} />
