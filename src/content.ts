@@ -869,7 +869,7 @@ const allProjects: Project[] = [
     related: [{ label: 'Also for the Hevy challenge', slug: 'hevy-ai-agent' }],
     showcase: {
       tagline: 'Your whole year in Hevy, as a short film starring a mini you.',
-      chips: ['Phone and web', 'Built with AI', 'Submitted'],
+      chips: ['Phone and web', 'Built with AI'],
       liveLabel: 'Try it',
       film: {
         src: '/images/obr-film.mp4',
