@@ -234,7 +234,9 @@ export type Project = {
     tools: string;
     overview: string;
     problem: string;
-    /** `summary` is the one-liner shown on the closed tile; `body` opens on click. */
+    /** Heading for the problem section, e.g. 'The brief'. Defaults to 'The problem'. */
+    problemLabel?: string;
+    /** `summary` is the one-liner shown on the closed tile; `body` opens on click. Leave empty to hide the section. */
     process: { heading: string; summary?: string; body: string }[];
     outcome: string;
     /** Headline figures shown large above the outcome text. Only figures you can share publicly. */
@@ -794,7 +796,41 @@ const allProjects: Project[] = [
     },
   },
   {
-    // Hevy challenge, submission 1. Hidden until filled in: remove `hidden: true` to put it on the site.
+    // Hevy challenge, submission 2: still being built. Hidden until filled in.
+    // Add a `log` entry for each thing you build (newest first).
+    slug: 'hevy-ai-agent',
+    hidden: true,
+    status: 'in-progress',
+    eyebrow: 'Hevy challenge',
+    title: 'An AI agent for Hevy',
+    summary: '[TODO: one-line summary of the agent]',
+    tags: ['UX Design', 'AI'],
+    size: 'medium',
+    cover: placeholderCover('the Hevy AI agent', 'ux'),
+    related: [{ label: 'Also for the Hevy challenge', slug: 'one-big-rep' }],
+    caseStudy: {
+      role: '[TODO: your role]',
+      timeline: '[TODO: timeline, e.g. Jan 2027 – ongoing]',
+      team: 'Me and a product manager friend [TODO: add their name, if they’re happy to be credited]',
+      tools: '[TODO: tools]',
+      overview:
+        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. The AI agent is our second submission. [TODO: what the agent does and who it’s for]',
+      problem: '[TODO: the problem the agent solves]',
+      process: templateProcess,
+      log: [
+        {
+          date: 'In progress',
+          title: '[TODO: first milestone]',
+          body: '[TODO: what you built, why, and what you learned]',
+        },
+      ],
+      outcome: '[TODO: add outcome once it’s submitted]',
+      images: [],
+    },
+  },
+  {
+    // Hevy challenge, submission 1. A small project, so it sits after the bigger case studies.
+    // Hidden until filled in: remove `hidden: true` to put it on the site.
     slug: 'one-big-rep',
     hidden: true,
     eyebrow: 'Hevy challenge',
@@ -813,7 +849,9 @@ const allProjects: Project[] = [
       tools: 'Built with AI [TODO: which AI tools you used]',
       overview:
         'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. One Big Rep was our first, and we built it using AI. It connects to your Hevy account and turns your year of workouts into a short, funny film starring a mini avatar of you.',
-      problem: '[TODO: the idea behind it: what you wanted people to feel, and why a film instead of charts]',
+      problemLabel: 'The brief',
+      problem:
+        'Funniest Idea: originality and delight, built on real data. The project must work: a strong entry is something people share with friends and return to. There was no problem to solve here. We set out to build a funny way to show your progress, from when you started working out to where you are now, for people who lift, run and stretch.',
       spotlights: [
         {
           label: 'How it works',
@@ -850,41 +888,9 @@ const allProjects: Project[] = [
           ],
         },
       ],
-      process: templateProcess,
+      // A small project: no process section. Add steps here to bring it back.
+      process: [],
       outcome: 'Submitted to the Hevy challenge. [TODO: any response or result you can share]',
-      images: [],
-    },
-  },
-  {
-    // Hevy challenge, submission 2: still being built. Hidden until filled in.
-    // Add a `log` entry for each thing you build (newest first).
-    slug: 'hevy-ai-agent',
-    hidden: true,
-    status: 'in-progress',
-    eyebrow: 'Hevy challenge',
-    title: 'An AI agent for Hevy',
-    summary: '[TODO: one-line summary of the agent]',
-    tags: ['UX Design', 'AI'],
-    size: 'medium',
-    cover: placeholderCover('the Hevy AI agent', 'ux'),
-    related: [{ label: 'Also for the Hevy challenge', slug: 'one-big-rep' }],
-    caseStudy: {
-      role: '[TODO: your role]',
-      timeline: '[TODO: timeline, e.g. Jan 2027 – ongoing]',
-      team: 'Me and a product manager friend [TODO: add their name, if they’re happy to be credited]',
-      tools: '[TODO: tools]',
-      overview:
-        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. The AI agent is our second submission. [TODO: what the agent does and who it’s for]',
-      problem: '[TODO: the problem the agent solves]',
-      process: templateProcess,
-      log: [
-        {
-          date: 'In progress',
-          title: '[TODO: first milestone]',
-          body: '[TODO: what you built, why, and what you learned]',
-        },
-      ],
-      outcome: '[TODO: add outcome once it’s submitted]',
       images: [],
     },
   },

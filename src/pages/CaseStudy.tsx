@@ -103,7 +103,7 @@ export default function CaseStudy({ standalone = false }: { standalone?: boolean
       </figure>
 
       <section className="cs__section" aria-labelledby="cs-problem">
-        <h2 id="cs-problem">{L.problem}</h2>
+        <h2 id="cs-problem">{cs.problemLabel ?? L.problem}</h2>
         <p>
           {(() => {
             const p = cs.persona;
@@ -169,10 +169,12 @@ export default function CaseStudy({ standalone = false }: { standalone?: boolean
         </section>
       )}
 
-      <section className="cs__section" aria-labelledby="cs-process">
-        <h2 id="cs-process">{L.process}</h2>
-        <ProcessStack steps={cs.process} />
-      </section>
+      {cs.process.length > 0 && (
+        <section className="cs__section" aria-labelledby="cs-process">
+          <h2 id="cs-process">{L.process}</h2>
+          <ProcessStack steps={cs.process} />
+        </section>
+      )}
 
       {cs.tables?.map((t, ti) => (
         <section
