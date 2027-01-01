@@ -294,7 +294,7 @@ export type Showcase = {
   /** Quick facts under the hero for skimmers: my part, tools, time… */
   facts?: { label: string; value: string }[];
   steps?: { heading: string; intro?: string; items: { label: string; body: string; image: Img }[] };
-  /** A screen recording of the whole flow, played in a phone frame with sound */
+  /** A screen recording of the whole flow, with sound */
   demo?: { heading: string; body: string; src: string; poster: string; label: string };
   /** How each part of the brief became a design decision */
   decisions?: {

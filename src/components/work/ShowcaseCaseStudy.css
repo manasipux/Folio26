@@ -611,13 +611,14 @@
 }
 
 /* ---------- Demo video ---------- */
-.sc-phone--video {
+.sc-demo__video {
+  display: block;
+  justify-self: center;
+  width: 100%;
   max-width: 17rem;
-}
-.sc-phone--video .sc-phone__screen {
+  height: auto;
   aspect-ratio: 576 / 1024;
+  border-radius: var(--radius-lg);
   background: #000;
-}
-.sc-phone--video video {
-  object-fit: contain;
+  box-shadow: 0 18px 40px -18px rgb(0 20 60 / 0.35);
 }

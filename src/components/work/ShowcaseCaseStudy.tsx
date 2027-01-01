@@ -193,19 +193,20 @@ export default function ShowcaseCaseStudy({
       </section>
       )}
 
-      {/* ---------- Demo video in a phone ---------- */}
+      {/* ---------- Demo video: the screen recording on its own, no phone frame ---------- */}
       {sc.demo && (
         <section className="sc-section sc-split sc-demo" aria-labelledby="sc-demo">
-          <Phone className="sc-phone--video">
-            <video
-              src={withBase(sc.demo.src)}
-              poster={withBase(sc.demo.poster)}
-              aria-label={sc.demo.label}
-              controls
-              playsInline
-              preload="none"
-            />
-          </Phone>
+          <video
+            className="sc-demo__video"
+            src={withBase(sc.demo.src)}
+            poster={withBase(sc.demo.poster)}
+            aria-label={sc.demo.label}
+            width={576}
+            height={1024}
+            controls
+            playsInline
+            preload="none"
+          />
           <div>
             <h2 id="sc-demo" className="sc-heading">
               {sc.demo.heading}
