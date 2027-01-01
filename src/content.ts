@@ -812,9 +812,14 @@ const allProjects: Project[] = [
       process: templateProcess,
       log: [
         {
-          date: '[TODO: date]',
-          title: '[TODO: first thing you built]',
-          body: '[TODO: what it is, why you built it, what you learned]',
+          date: 'In progress',
+          title: 'An AI agent for Hevy',
+          body: '[TODO: what the agent does, who it’s for, and where it stands]',
+        },
+        {
+          date: 'Submitted',
+          title: 'One Big Rep',
+          body: 'A funny data visualisation. [TODO: what it shows, how it works, and why we made it]',
         },
       ],
       outcome: '[TODO: add outcome once the challenge wraps up]',
