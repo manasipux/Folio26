@@ -223,6 +223,10 @@ export type Project = {
   hidden?: boolean;
   /** 'in-progress' shows a badge on the case study: for work you're still building. */
   status?: 'in-progress';
+  /** Link to the live project, shown near the top of the case study. */
+  liveUrl?: string;
+  /** Links to sibling case studies, e.g. other submissions to the same challenge. Hidden ones are skipped. */
+  related?: { label: string; slug: string }[];
   caseStudy: {
     role: string;
     timeline: string;
@@ -790,39 +794,60 @@ const allProjects: Project[] = [
     },
   },
   {
-    // Hidden until there's real content: remove `hidden: true` to put it on the site.
-    // Fill in the TODOs as you build; add a `log` entry for each thing you make.
-    slug: 'hevy-challenge',
+    // Hevy challenge, submission 1. Hidden until filled in: remove `hidden: true` to put it on the site.
+    slug: 'one-big-rep',
+    hidden: true,
+    eyebrow: 'Hevy challenge',
+    title: 'One Big Rep',
+    summary: 'A funny data visualisation for the Hevy challenge. [TODO: one line on what it shows]',
+    tags: ['Data visualisation'],
+    size: 'small',
+    cover: placeholderCover('One Big Rep', 'ux'),
+    liveUrl: 'https://one-big-rep-production.up.railway.app/',
+    related: [{ label: 'Also for the Hevy challenge', slug: 'hevy-ai-agent' }],
+    caseStudy: {
+      role: '[TODO: your role]',
+      timeline: '[TODO: timeline]',
+      team: 'Me and a product manager friend [TODO: add their name, if they’re happy to be credited]',
+      tools: '[TODO: tools]',
+      overview:
+        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. One Big Rep was our first submission. [TODO: what it shows, in a sentence or two]',
+      problem: '[TODO: the idea behind it: what’s funny about it, and why we made it]',
+      process: templateProcess,
+      outcome: 'Submitted to the Hevy challenge. [TODO: any response or result you can share]',
+      images: [],
+    },
+  },
+  {
+    // Hevy challenge, submission 2: still being built. Hidden until filled in.
+    // Add a `log` entry for each thing you build (newest first).
+    slug: 'hevy-ai-agent',
     hidden: true,
     status: 'in-progress',
     eyebrow: 'Hevy challenge',
-    title: '[TODO: project title]',
-    summary: '[TODO: one-line summary of what you are building for the Hevy challenge]',
-    tags: ['UX Design'],
+    title: 'An AI agent for Hevy',
+    summary: '[TODO: one-line summary of the agent]',
+    tags: ['UX Design', 'AI'],
     size: 'medium',
-    cover: placeholderCover('the Hevy challenge', 'ux'),
+    cover: placeholderCover('the Hevy AI agent', 'ux'),
+    related: [{ label: 'Also for the Hevy challenge', slug: 'one-big-rep' }],
     caseStudy: {
       role: '[TODO: your role]',
       timeline: '[TODO: timeline, e.g. Jan 2027 – ongoing]',
       team: 'Me and a product manager friend [TODO: add their name, if they’re happy to be credited]',
       tools: '[TODO: tools]',
       overview:
-        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. [TODO: what the challenge asks for, and what we set out to build]',
-      problem: '[TODO: the problem or brief you chose]',
+        'My friend, a product manager, and I both log our workouts in Hevy. When the Hevy challenge came up, we teamed up to create submissions for it. The AI agent is our second submission. [TODO: what the agent does and who it’s for]',
+      problem: '[TODO: the problem the agent solves]',
       process: templateProcess,
       log: [
         {
           date: 'In progress',
-          title: 'An AI agent for Hevy',
-          body: '[TODO: what the agent does, who it’s for, and where it stands]',
-        },
-        {
-          date: 'Submitted',
-          title: 'One Big Rep',
-          body: 'A funny data visualisation. [TODO: what it shows, how it works, and why we made it]',
+          title: '[TODO: first milestone]',
+          body: '[TODO: what you built, why, and what you learned]',
         },
       ],
-      outcome: '[TODO: add outcome once the challenge wraps up]',
+      outcome: '[TODO: add outcome once it’s submitted]',
       images: [],
     },
   },
@@ -1042,6 +1067,7 @@ export const caseStudyLabels = {
   spotlights: 'The experience',
   log: 'Build log',
   inProgress: 'In progress',
+  viewLive: 'See it live',
   next: 'Next project',
 };
 

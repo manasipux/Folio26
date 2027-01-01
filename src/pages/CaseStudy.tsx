@@ -70,6 +70,23 @@ export default function CaseStudy({ standalone = false }: { standalone?: boolean
           <p className="cs__context-label">{L.context}</p>
           <p className="cs__overview">{cs.overview}</p>
         </div>
+        {(project.liveUrl || project.related) && (
+          <p className="cs__links">
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                {L.viewLive} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.related
+              ?.map((r) => ({ ...r, p: projects.find((x) => x.slug === r.slug) }))
+              .filter((r) => r.p && !standalone)
+              .map((r) => (
+                <Link key={r.slug} to={`/work/${r.slug}`}>
+                  {r.label}: {r.p!.title} <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+          </p>
+        )}
       </header>
 
       <dl className="cs__meta">
