@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { caseStudyLabels as L, projects, type Project } from '../../content';
 import LazyImage, { withBase } from '../common/LazyImage';
@@ -13,35 +13,24 @@ function Phone({ children, className = '' }: { children: React.ReactNode; classN
   );
 }
 
-/** The film, muted and looping, playing only while on screen. Controls instead of autoplay with reduced motion. */
-function Film({ src, poster, alt }: { src: string; poster: string; alt: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [reduce, setReduce] = useState(false);
-
+/** One big object at a time, swapping every couple of seconds. Holds still with reduced motion. */
+function ThingCycle({ things, caption }: { things: string[]; caption?: string }) {
+  const [i, setI] = useState(0);
   useEffect(() => {
-    const r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setReduce(r);
-    const v = ref.current;
-    if (!v || r || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), {
-      threshold: 0.3,
-    });
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Preload so each swap is instant
+    things.forEach((t) => (new Image().src = withBase(t)));
+    const id = window.setInterval(() => setI((n) => (n + 1) % things.length), 1800);
+    return () => window.clearInterval(id);
+  }, [things]);
   return (
-    <video
-      ref={ref}
-      src={withBase(src)}
-      poster={withBase(poster)}
-      aria-label={alt}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      controls={reduce}
-    />
+    <div className="sc-cycle" aria-hidden="true">
+      <div className="sc-cycle__stage">
+        <img key={i} className="sc-cycle__thing" src={withBase(things[i])} alt="" />
+        <span className="sc-cycle__shade" />
+      </div>
+      {caption && <p className="sc-cycle__caption">{caption}</p>}
+    </div>
   );
 }
 
@@ -71,7 +60,7 @@ export default function ShowcaseCaseStudy({
         </Link>
       )}
 
-      {/* ---------- Hero: title on the left, the film playing in a phone on the right ---------- */}
+      {/* ---------- Hero: title on the left, the product's objects cycling on the right ---------- */}
       <header className="sc-hero">
         <div className="sc-hero__text">
           <p className="sc-hero__eyebrow">{project.eyebrow}</p>
@@ -90,15 +79,7 @@ export default function ShowcaseCaseStudy({
             </div>
           )}
         </div>
-        <Phone className="sc-phone--hero">
-          <Film {...sc.film} />
-        </Phone>
-        {/* The product's own line-up of things your year might weigh as much as */}
-        <div
-          className="sc-things"
-          aria-hidden="true"
-          style={{ backgroundImage: `url(${withBase('/images/obr-things.webp')})` }}
-        />
+        {sc.things && <ThingCycle things={sc.things} caption={sc.thingsCaption} />}
       </header>
 
       {sc.credits && <p className="sc-credits">{sc.credits}</p>}

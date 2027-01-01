@@ -296,10 +296,7 @@
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1023px) {
   /* Text and phone stay side by side on tablets */
-  .sc-hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: var(--space-6);
-  }
+
   .sc-phone--hero {
     width: 100%;
     max-width: 20rem;
@@ -480,29 +477,64 @@
   }
 }
 
-/* ---------- The product's line-up of objects, drifting along the bottom of the hero ---------- */
-.sc-things {
-  --h: 7rem;
-  grid-column: 1 / -1;
-  height: var(--h);
-  margin: calc(-1 * var(--space-4)) calc(-1 * clamp(2rem, 5vw, 4.5rem)) calc(-1 * clamp(1rem, 2.5vw, 2rem));
-  background-repeat: repeat-x;
-  background-size: auto 100%;
-  /* one tile of the sprite is 11.954 × its height wide */
-  animation: sc-drift 60s linear infinite;
+
+/* ---------- Objects cycling beside the title ---------- */
+.sc-cycle {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
 }
-@keyframes sc-drift {
+.sc-cycle__stage {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  max-width: 24rem;
+  height: clamp(12rem, 26vw, 20rem);
+}
+.sc-cycle__thing {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  animation: sc-pop 0.5s var(--ease-out) both;
+}
+.sc-cycle__shade {
+  position: absolute;
+  bottom: -0.6rem;
+  left: 15%;
+  right: 15%;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 20 60 / 0.35), transparent);
+}
+.sc-cycle__caption {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+@keyframes sc-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12%) scale(0.85);
+  }
   to {
-    background-position-x: calc(var(--h) * -11.954);
+    opacity: 1;
+    transform: none;
   }
 }
-@media (max-width: 767px) {
-  .sc-things {
-    --h: 5rem;
+@media (max-width: 559px) {
+  .sc-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sc-cycle__stage {
+    height: 11rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sc-things {
+  .sc-cycle__thing {
     animation: none;
   }
 }

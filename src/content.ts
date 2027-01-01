@@ -273,11 +273,12 @@ export type Project = {
 export type Showcase = {
   /** Big line under the title */
   tagline: string;
+  /** Cut-out images shown one at a time beside the title, with an optional caption */
+  things?: string[];
+  thingsCaption?: string;
   /** Small facts next to the title, e.g. 'Built with AI' */
   chips: string[];
   liveLabel: string;
-  /** Screen recording (portrait .mp4) shown in a phone, with a still for before it loads */
-  film: { src: string; poster: string; alt: string };
   brief: { label: string; quote: string; source: string; take: string };
   /** One small line under the hero, e.g. who made it */
   credits?: string;
@@ -878,13 +879,24 @@ const allProjects: Project[] = [
     related: [{ label: 'Also for the Hevy challenge', slug: 'hevy-ai-agent' }],
     showcase: {
       tagline: 'Your whole year in Hevy, as a short film starring a mini you.',
+      things: [
+        '/images/obr-thing-elephant.webp',
+        '/images/obr-thing-space-station.webp',
+        '/images/obr-thing-truck.webp',
+        '/images/obr-thing-toaster.webp',
+        '/images/obr-thing-statue.webp',
+        '/images/obr-thing-moon.webp',
+        '/images/obr-thing-car.webp',
+        '/images/obr-thing-titanic.webp',
+        '/images/obr-thing-cow.webp',
+        '/images/obr-thing-eiffel.webp',
+        '/images/obr-thing-bus.webp',
+        '/images/obr-thing-shuttle.webp',
+        '/images/obr-thing-airliner.webp',
+      ],
+      thingsCaption: 'It’s bigger than you think.',
       chips: ['Built in a weekend', 'Built with Claude', 'Phone and web'],
       liveLabel: 'Try it',
-      film: {
-        src: '/images/obr-film.mp4',
-        poster: '/images/obr-film-poster.webp',
-        alt: 'The One Big Rep film on a phone: a cartoon avatar goes from January to December, counts its sets, then tries to bench press a year of lifting stacked as Statues of Liberty, and crashes through the floor.',
-      },
       brief: {
         label: 'The brief: Funniest Idea',
         quote:
