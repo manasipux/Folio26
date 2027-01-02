@@ -195,24 +195,24 @@ export default function ShowcaseCaseStudy({
 
       {/* ---------- Demo video: the screen recording on its own, no phone frame ---------- */}
       {sc.demo && (
-        <section className="sc-section sc-split sc-demo" aria-labelledby="sc-demo">
-          <video
-            className="sc-demo__video"
-            src={withBase(sc.demo.src)}
-            poster={withBase(sc.demo.poster)}
-            aria-label={sc.demo.label}
-            width={576}
-            height={1024}
-            controls
-            playsInline
-            preload="none"
-          />
+        <section className="sc-section sc-demo" aria-labelledby="sc-demo">
           <div>
             <h2 id="sc-demo" className="sc-heading">
               {sc.demo.heading}
             </h2>
             <p className="sc-body">{sc.demo.body}</p>
           </div>
+          <video
+            className="sc-demo__video"
+            src={withBase(sc.demo.src)}
+            poster={withBase(sc.demo.poster)}
+            aria-label={sc.demo.label}
+            width={1024}
+            height={576}
+            controls
+            playsInline
+            preload="none"
+          />
         </section>
       )}
 

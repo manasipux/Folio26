@@ -931,7 +931,7 @@ const allProjects: Project[] = [
         body: 'The whole flow in 40 seconds, with sound: connect, make a mini you, then watch your year get lifted in one rep.',
         src: '/images/obr-demo.mp4',
         poster: '/images/obr-demo-poster.webp',
-        label: 'One Big Rep demo: the landing page, building an avatar, the film lifting a year of training in one rep, and the end screen.',
+        label: 'One Big Rep demo on the web: the landing page, building an avatar, the film lifting a year of training in one rep, and the end screen.',
       },
       decisions: {
         heading: 'From brief to design decisions',
