@@ -152,7 +152,7 @@ export default function ShowcaseCaseStudy({
           {sc.facts.map((f) => (
             <div key={f.label}>
               <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
+              <dd>{f.link ? <LinkedText value={f.value} link={f.link} /> : f.value}</dd>
             </div>
           ))}
         </dl>
@@ -329,5 +329,23 @@ export default function ShowcaseCaseStudy({
         </Link>
       )}
     </article>
+  );
+}
+
+/** Renders `value`, with `link.text` inside it as a link that opens in a new tab */
+function LinkedText({ value, link }: { value: string; link: { text: string; href: string } }) {
+  const i = value.indexOf(link.text);
+  if (i < 0) return <>{value}</>;
+  return (
+    <>
+      {value.slice(0, i)}
+      <a href={link.href} target="_blank" rel="noreferrer">
+        {link.text}
+        <span className="visually-hidden">
+          {link.href.includes('linkedin.com') ? ' on LinkedIn' : ''} (opens in a new tab)
+        </span>
+      </a>
+      {value.slice(i + link.text.length)}
+    </>
   );
 }

@@ -292,7 +292,8 @@ export type Showcase = {
   /** One small line under the hero, e.g. who made it */
   credits?: string;
   /** Quick facts under the hero for skimmers: my part, tools, time… */
-  facts?: { label: string; value: string }[];
+  /** `link` turns that text inside `value` into a link, e.g. a teammate's name to their LinkedIn */
+  facts?: { label: string; value: string; link?: { text: string; href: string } }[];
   steps?: { heading: string; intro?: string; items: { label: string; body: string; image: Img }[] };
   /** A screen recording of the whole flow, with sound */
   demo?: { heading: string; body: string; src: string; poster: string; label: string };
@@ -923,7 +924,11 @@ const allProjects: Project[] = [
         { label: 'My part', value: 'Concept and jokes, flow and UX, visual design, and building it' },
         { label: 'How it’s built', value: 'Claude wrote the code from my designs and direction. It pulls your workouts, measurements and profile from the Hevy API' },
         { label: 'Time', value: 'A weekend, idea to submission' },
-        { label: 'Team', value: 'Me and a product manager friend' },
+        {
+          label: 'Team',
+          value: 'Me and my product manager friend, Aaqib M Sali',
+          link: { text: 'Aaqib M Sali', href: 'https://www.linkedin.com/in/aaqib-mohammed-sali-643360193' },
+        },
       ],
       demo: {
         heading: 'The demo',
@@ -952,7 +957,7 @@ const allProjects: Project[] = [
       // Not shown: the showcase layout uses `facts` above instead.
       role: 'Concept, UX, visual design and build',
       timeline: 'A weekend',
-      team: 'Me and a product manager friend',
+      team: 'Me and my product manager friend, Aaqib M Sali',
       tools: 'Claude',
       overview: '',
       problem: '',

@@ -153,6 +153,15 @@
   margin: var(--space-1) 0 0;
   color: var(--c-ink-muted);
 }
+.sc-meta dd a {
+  color: var(--c-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.sc-meta dd a:hover {
+  color: var(--c-accent);
+}
 
 /* ---------- Brief ---------- */
 .sc-brief {
