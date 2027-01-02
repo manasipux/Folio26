@@ -926,7 +926,7 @@ const allProjects: Project[] = [
         { label: 'Time', value: 'A weekend, idea to submission' },
         {
           label: 'Team',
-          value: 'Me and my product manager friend, Aaqib M Sali',
+          value: 'Gymnasiumship: me and my product manager friend, Aaqib M Sali',
           link: { text: 'Aaqib M Sali', href: 'https://www.linkedin.com/in/aaqib-mohammed-sali-643360193' },
         },
       ],
@@ -957,7 +957,7 @@ const allProjects: Project[] = [
       // Not shown: the showcase layout uses `facts` above instead.
       role: 'Concept, UX, visual design and build',
       timeline: 'A weekend',
-      team: 'Me and my product manager friend, Aaqib M Sali',
+      team: 'Gymnasiumship: me and my product manager friend, Aaqib M Sali',
       tools: 'Claude',
       overview: '',
       problem: '',
