@@ -878,7 +878,6 @@ const allProjects: Project[] = [
     // Hevy challenge, submission 1. A small project, so it sits after the bigger case studies.
     // Hidden until filled in: remove `hidden: true` to put it on the site.
     slug: 'one-big-rep',
-    hidden: true,
     eyebrow: 'Hevy challenge · Funniest Idea',
     title: 'One Big Rep',
     summary:
